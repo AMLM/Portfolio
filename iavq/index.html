@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Impact and Film at IAVQ</title>
+<meta name="description" content="Hollywood from the Inside — a joint masterclass on film and AI proposed for IAVQ, with George Richards and Ana María López Molina.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a film-school programme — direct, bold, professional
+   IDEA: the IAVQ "Aprendiendo de los Mejores" proposal sheet, turned into a page
+   PICTURE: the collage of a vintage film camera merging into a human eye, beside a black date block
+   COLOUR and TYPE: black bars, white sheet, magenta rule and labels, cyan labels on black; Noto Sans bold throughout
+   LAYOUT: black masthead, hero split (title left, image + date block right), speakers, numbered chapters, black footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e10);--panel:light-dark(#f5f4f6,#18181b);--ink:light-dark(#141414,#efeff2);--mute:light-dark(#4f4f57,#a9a9b3);--line:light-dark(#dcdce0,#2c2c32);--blk:#121212;--mag:light-dark(#b5127f,#ff5cc4);--magS:#c2168a;--cyan:#7fd6f2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Noto Sans","DejaVu Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:20px;line-height:1.25;font-weight:700}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--mag);outline-offset:3px}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lab{display:block;font-size:13.5px;font-weight:700;color:var(--mag);margin:0 0 8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.mast{position:sticky;top:0;z-index:5;background:var(--blk);color:#fff;border-bottom:4px solid var(--magS)}
+.mast .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:12px max(5vw,16px)}
+.mast b{font-size:26px;font-weight:800}
+.mast small{font-size:13px;font-weight:700;margin-right:auto}
+.mast a{color:#cfcfd6;text-decoration:none;font-size:15px;padding:8px 0}.mast a:hover{color:#fff}
+.mast .tag{color:var(--cyan);font-weight:700;font-size:13px}
+</style>
+<div class="mast"><div class="wrap"><b>IAVQ</b><small>Learning from the Best</small><a href="#programme">Programme</a><a href="#scope">Scope</a><a href="../">Portfolio home</a><span class="tag">Proposal</span></div></div>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 clamp(24px,4vw,56px);align-items:stretch}
+.hero{padding-top:0;padding-bottom:0}
+.htxt{padding:clamp(32px,5vw,64px) 0;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(40px,5.6vw,68px)}
+.sub{font-size:clamp(20px,2.2vw,25px);font-weight:700;margin:16px 0 0;line-height:1.3}
+.with{color:var(--mute);margin:22px 0 0;padding-bottom:24px;border-bottom:1px solid var(--line);max-width:56ch}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.figs b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1;color:var(--mag)}
+.figs span{display:block;font-size:14px;color:var(--mute);line-height:1.35;margin-top:6px}
+.hpic{display:grid;grid-template-rows:minmax(220px,1fr) auto;margin-right:calc(-1*max(5vw,16px))}
+.hpic img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;display:block}
+.date{background:var(--blk);color:#fff;padding:24px clamp(20px,3vw,32px)}
+.date dt{color:var(--cyan);font-weight:700;font-size:14px}
+.date dd{margin:2px 0 14px;font-size:18px;font-weight:700}.date dd:last-child{margin-bottom:0;font-weight:500;font-size:16px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hpic{margin:0 calc(-1*max(5vw,16px));order:-1}.hpic{grid-template-rows:240px auto}}
+@media(max-width:520px){.figs{grid-template-columns:1fr;gap:12px}.figs div{display:flex;gap:14px;align-items:baseline}.figs span{margin:0}}
+</style>
+<header class="hero band">
+  <div class="wrap">
+    <div class="htxt">
+      <span class="lab">Joint masterclass · AI and film</span>
+      <h1>AI Impact and Film at IAVQ</h1>
+      <p class="sub">Hollywood from the Inside: the art, the business and the future of film</p>
+      <p class="with">With George Richards and Ana María López Molina. Professional filmmaking, artificial intelligence and creative technologies, proposed for the Instituto Superior Universitario de Artes Visuales de Quito.</p>
+      <div class="figs">
+        <div><b>2</b><span>complementary careers in one conversation</span></div>
+        <div><b>50</b><span>reference capacity, students first</span></div>
+        <div><b>1</b><span>pilot session, filmed for future programmes</span></div>
+      </div>
+    </div>
+    <div class="hpic">
+      <img src="img/hero.jpg" alt="Collage of a vintage film camera merging into a close-up of a human eye, crossed by beams of colour">
+      <dl class="date">
+        <dt>Reference date</dt><dd>Friday 11 December 2026</dd>
+        <dt>Venue and time</dt><dd>Quito · to be confirmed with IAVQ</dd>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<style>
+.intro{background:var(--panel)}
+.intro p.big{font-size:clamp(18px,1.8vw,21px);max-width:70ch;margin:0}
+.spk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,4vw,56px);margin-top:30px}
+.p{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;align-items:start}
+.p img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--mag)}
+.p h3{color:var(--mag);margin-bottom:6px}
+.p p{margin:0;color:var(--mute);font-size:15.5px}
+@media(max-width:760px){.spk{grid-template-columns:1fr}}
+@media(max-width:420px){.p{grid-template-columns:72px minmax(0,1fr);gap:14px}.p img{width:72px;height:72px}}
+</style>
+<section class="intro band">
+  <div class="wrap">
+    <p class="big">In <b>Learning from the Best</b>, two complementary careers open a conversation about how a film is developed, financed, produced and distributed — and where AI fits into that process. Hollywood case studies, film clips and a live creative demonstration connect the craft with the decisions the industry faces today.</p>
+    <div class="spk">
+      <div class="p"><img src="img/george.jpg" alt="Portrait of George Richards"><div><h3>George Richards</h3><p>Screenwriter, producer and novelist with experience in Hollywood and the international film business. Trained at the University of Southern California; member of the Writers Guild of America West. Credits include <i>Redemption Road</i> and <i>Seconds Apart</i>.</p></div></div>
+      <div class="p"><img src="img/ana.jpg" alt="Portrait of Ana María López Molina"><div><h3>Ana María López Molina</h3><p>Specialist in AI and digital transformation, with experience in creative economies, museums and cultural heritage. MSc in Digital Humanities from UCL and training in data analytics at the University of Pennsylvania.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ch{display:flex;align-items:baseline;gap:16px;margin-bottom:28px;padding-bottom:14px;border-bottom:4px solid var(--magS)}
+.ch i{font-style:normal;font-weight:800;font-size:15px;color:var(--mag)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,5vw,64px)}
+.track>h3{font-size:clamp(22px,2.4vw,27px);margin-bottom:6px}
+.topic{padding:16px 0;border-top:1px solid var(--line)}.topic:first-of-type{border-top:0}
+.topic h4{margin:0 0 4px;font-size:17px}
+.topic p{margin:0;color:var(--mute);font-size:15.5px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+<section id="programme" class="band">
+  <div class="wrap">
+    <div class="ch"><i>01</i><h2>Two experiences, one conversation</h2></div>
+    <div class="two">
+      <div class="track">
+        <span class="lab">George Richards</span>
+        <h3>The art and business of filmmaking</h3>
+        <div class="topic"><h4>From idea to market</h4><p>Development, financing, packaging, pre-production, shooting and post-production; international sales and distribution. How artistic quality, commercial viability and audience access relate.</p></div>
+        <div class="topic"><h4><i>Redemption Road</i>: producing under pressure</h4><p>Rewriting the script in eleven days with pre-production already under way, working with Mario Van Peebles. Decisions shaped by cast, resources and the needs of the crew.</p></div>
+        <div class="topic"><h4>Character and dramatic structure</h4><p>Goal, conflict, progression, turn and resolution. The openings of <i>House of Cards</i> and <i>Breaking Bad</i> show how an action reveals character; the interrogation in <i>True Detective</i> shows dramatic action inverted.</p></div>
+        <div class="topic"><h4>Collaborating and negotiating</h4><p>Reading producers' notes, finding the need behind a change, and defending narrative choices with arguments when working with a director.</p></div>
+      </div>
+      <div class="track">
+        <span class="lab">Ana María López Molina</span>
+        <h3>From prompt to production</h3>
+        <div class="topic"><h4>AI as a creative ally</h4><p>An intervention on ideation, visual research, mood boards and pre-production concepts, grounded in digital humanities, technological transformation and cultural experience.</p></div>
+        <div class="topic"><h4>From knowledge to selection</h4><p>Writing informed instructions, checking sources and judging the coherence of answers. Expertise is what lets you recognise a relevant option, refine it and steer the process with your own vision.</p></div>
+        <div class="topic"><h4>A demonstration for thinking in images</h4><p>Starting from a film poster or reference, explore variations of composition, typography and colour — then evaluate the results and justify their use in preparing a film project.</p></div>
+        <div class="topic"><h4>Tools and professional judgement</h4><p>ChatGPT or Claude to research and organise ideas, with examples of visual generation. The demo can connect with one of George's cases and open questions of authorship, intention and creative control.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#demo{background:var(--blk);color:#fff}
+#demo .ch{border-color:var(--magS)}#demo .ch i{color:#ff5cc4}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.dgrid p{color:#cfcfd6;max-width:52ch}
+.ctrl{display:grid;gap:14px;margin-top:22px}
+.ctrl div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctrl b{width:112px;color:var(--cyan);font-size:14px}
+.ctrl button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #4a4a52;background:transparent;color:#fff;font:600 15px "Noto Sans",sans-serif;cursor:pointer}
+.ctrl button[aria-pressed=true]{background:#fff;color:#121212;border-color:#fff}
+.poster{position:relative;aspect-ratio:2/3;max-height:560px;width:100%;max-width:380px;justify-self:center;overflow:hidden;border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.5);transition:background .4s}
+.poster img{position:absolute;width:180%;height:100%;object-fit:cover;transition:all .5s;filter:var(--f)}
+.poster .t{position:absolute;left:8%;right:8%;color:#fff;transition:all .4s;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.poster .t b{display:block;line-height:.95}
+.poster .t span{display:block;font-size:12px;font-weight:700;margin-top:10px;letter-spacing:.02em}
+.note{font-size:13.5px;color:#9a9aa3;margin-top:14px}
+@media(max-width:860px){.dgrid{grid-template-columns:1fr}}
+@media(max-width:420px){.ctrl b{width:100%}}
+</style>
+<section id="demo" class="band">
+  <div class="wrap">
+    <div class="ch"><i>02</i><h2>Thinking with images</h2></div>
+    <div class="dgrid">
+      <div>
+        <p>The live demonstration takes one image and pushes it through deliberate variations — the way a mood board is built before a shoot. Each change is a decision to evaluate and justify, not a result to accept.</p>
+        <div class="ctrl" id="ctrl"></div>
+        <p class="note">A small illustration of the demo's method, using the proposal's key image.</p>
+      </div>
+      <div class="poster" id="poster"><img src="img/hero.jpg" alt=""><div class="t" id="pt"><b>LEARNING<br>FROM THE BEST</b><span>IAVQ · MASTERCLASS · 2026</span></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.grid8{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,64px)}
+.grid8 div{padding:18px 0;border-top:1px solid var(--line)}
+.grid8 h3{font-size:18px;margin-bottom:6px}
+.grid8 p{margin:0;color:var(--mute);font-size:15.5px}
+@media(max-width:760px){.grid8{grid-template-columns:1fr}}
+</style>
+<section id="scope" class="band">
+  <div class="wrap">
+    <div class="ch"><i>03</i><h2>Scope and outlook</h2></div>
+    <div class="grid8" id="scopeg"></div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--blk);color:#e8e8ec;border-top:4px solid var(--magS)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
+footer h2{color:#fff}
+footer dt{color:var(--cyan);font-weight:700;font-size:14px;margin-top:12px}footer dt:first-child{margin-top:0}
+footer dd{margin:2px 0 0;color:#cfcfd6}
+footer p{color:#cfcfd6;max-width:52ch}
+footer a.home{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#fff;color:#121212;font-weight:700;text-decoration:none;margin-top:8px}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <h2>Credits</h2>
+      <p>A pilot masterclass proposed to IAVQ within its <i>Aprendiendo de los Mejores</i> programme. Date, venue, running order and recording rights are still to be agreed with the institute.</p>
+      <a class="home" href="../">← Back to portfolio</a>
+    </div>
+    <dl>
+      <dt>Speakers</dt><dd>George Richards · Ana María López Molina</dd>
+      <dt>Host institution</dt><dd>Instituto Superior Universitario de Artes Visuales de Quito (IAVQ)</dd>
+      <dt>Possible industry partner</dt><dd>Fresko Films, for supervised internships, subject to later agreements</dd>
+      <dt>Film references</dt><dd><i>Redemption Road</i>, <i>Seconds Apart</i>, <i>House of Cards</i>, <i>Breaking Bad</i>, <i>True Detective</i></dd>
+    </dl>
+  </div>
+</footer>
+
+<script>
+{
+const scope=[
+ ["A first experience for IAVQ","The masterclass is a pilot to gauge demand, institutional capacity and interest from prospective students; publicly it is presented as a professional encounter with film clips and open questions."],
+ ["Ecuador and the international industry","How to reach financing, co-productions, sales and distribution abroad — and how to attract foreign shoots through Ecuador's varied locations, local talent and adaptable infrastructure."],
+ ["Participation and filming","A reference capacity of 50, depending on the room and format. Current students register first, then prospective students and the public. The session will be filmed for outreach and future activities."],
+ ["Links with professional production","Agreements with training centres and production companies such as Fresko Films for supervised internships, on-set learning and possible paid work, depending on later projects and agreements."],
+ ["Terms for the event","IAVQ and the speakers will set date, venue, order and length, along with the terms for recording, editing and reusing footage, ownership of materials and pay for any continued collaboration."],
+ ["A diploma to develop","With a positive response, a modular programme with separate film and AI components could follow, its curriculum, teaching roles and mix of recorded and live sessions set by a specific agreement."],
+ ["Evaluation and outreach","Promotion will highlight both speakers' credentials. Registration and evaluation will record attendance, interest in IAVQ's degrees and demand for further training."],
+ ["Academic continuity","Initial participation covers this masterclass only. A validated curriculum could later be adapted to other schools, with hands-on production in its own workshop or course."]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('scopeg').innerHTML=scope.map(s=>`<div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');
+
+const V={
+ Composition:{Eye:{img:"left:-80%;top:0",t:"bottom:7%;top:auto;text-align:left"},Camera:{img:"left:0;top:0",t:"top:7%;bottom:auto;text-align:right"},Centre:{img:"left:-40%;top:0",t:"bottom:40%;top:auto;text-align:center"}},
+ Type:{Heavy:{f:"800 clamp(30px,4.4vw,46px)/.95 'Noto Sans',sans-serif"},Serif:{f:"italic 700 clamp(30px,4.4vw,44px)/1 Georgia,serif"},Light:{f:"300 clamp(26px,3.6vw,38px)/1.05 'Noto Sans',sans-serif"}},
+ Colour:{Original:{c:"none",bg:"#121212"},Magenta:{c:"grayscale(1) contrast(1.15)",bg:"#c2168a",m:"multiply"},Cyan:{c:"grayscale(1) contrast(1.1) brightness(1.05)",bg:"#2aa9d6",m:"multiply"}}
+};
+const st={Composition:"Eye",Type:"Heavy",Colour:"Original"};
+const ctrl=document.getElementById('ctrl'),poster=document.getElementById('poster'),img=poster.querySelector('img'),pt=document.getElementById('pt');
+ctrl.innerHTML=Object.keys(V).map(k=>`<div role="group" aria-label="${k}"><b>${k}</b>${Object.keys(V[k]).map(o=>`<button type="button" data-k="${k}" data-o="${o}" aria-pressed="${st[k]===o}">${o}</button>`).join('')}</div>`).join('');
+const paint=()=>{
+ const c=V.Composition[st.Composition],ty=V.Type[st.Type],co=V.Colour[st.Colour];
+ img.style.cssText=c.img+`;filter:${co.c};mix-blend-mode:${co.m||'normal'}`;
+ pt.style.cssText=c.t;pt.querySelector('b').style.font=ty.f;
+ poster.style.background=co.bg;
+ ctrl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',st[b.dataset.k]===b.dataset.o));
+};
+ctrl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[b.dataset.k]=b.dataset.o;paint()});
+paint();
+}
+</script>
+<a href="../" aria-label="Back to portfolio home" style="position:fixed;left:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#121212;color:#fff;font:700 15px/1 'Noto Sans',system-ui,sans-serif;text-decoration:none;border:2px solid #c2168a;box-shadow:0 6px 18px rgba(0,0,0,.28)">← Portfolio home</a>
+<script>try{history.scrollRestoration='manual'}catch(e){}if(!location.hash){const t=()=>window.scrollTo({top:0,left:0,behavior:'instant'});t();addEventListener('DOMContentLoaded',t);addEventListener('load',t);addEventListener('pageshow',t)}</script>
+</body>
+</html>

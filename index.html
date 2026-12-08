@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ana María López Molina</title>
+<meta name="description" content="Portfolio of Ana María López Molina — digital humanities, cultural heritage, complex systems and AI governance.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a programme sheet — direct, bold, professional
+   IDEA: the IAVQ "Aprendiendo de los Mejores" proposal sheet, used as the cover of her portfolio
+   PICTURE: her portrait bleeding off the right edge, a black info block beneath it
+   COLOUR and TYPE: black bars, white sheet, magenta rules and labels, cyan labels on black; Noto Sans 800 + 400
+   LAYOUT: black masthead, split hero, numbered chapters with magenta rules, photo cards, black footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e10);--panel:light-dark(#f5f4f6,#18181b);--ink:light-dark(#141414,#efeff2);--mute:light-dark(#4f4f57,#a9a9b3);--line:light-dark(#dcdce0,#2c2c32);--blk:#121212;--mag:light-dark(#b5127f,#ff5cc4);--magS:#c2168a;--cyan:#7fd6f2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Noto Sans","DejaVu Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:20px;line-height:1.25;font-weight:700}
+a{color:inherit}a:focus-visible{outline:2px solid var(--mag);outline-offset:3px}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lab{display:block;font-size:13.5px;font-weight:700;color:var(--mag);margin:0 0 8px}
+.ch{display:flex;align-items:baseline;gap:16px;margin-bottom:28px;padding-bottom:14px;border-bottom:4px solid var(--magS)}
+.ch i{font-style:normal;font-weight:800;font-size:15px;color:var(--mag)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.mast{position:sticky;top:0;z-index:5;background:var(--blk);color:#fff;border-bottom:4px solid var(--magS)}
+.mast .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:12px max(5vw,16px)}
+.mast b{font-size:26px;font-weight:800}
+.mast small{font-size:13px;font-weight:700;margin-right:auto}
+.mast a{color:#cfcfd6;text-decoration:none;font-size:15px;padding:8px 0}.mast a:hover{color:#fff}
+@media(max-width:560px){.mast small{display:none}.mast b{margin-right:auto}}
+</style>
+<div class="mast"><div class="wrap"><b>AMLM</b><small>Portfolio</small><a href="#research">Research</a><a href="#projects">Projects</a><a href="#path">Path</a><a href="#contact">Contact</a></div></div>
+
+<style>
+.hero{padding-top:0;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 clamp(24px,4vw,56px);align-items:stretch}
+.htxt{padding:clamp(32px,5vw,64px) 0;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(42px,5.8vw,72px)}
+.sub{font-size:clamp(19px,2vw,23px);font-weight:700;margin:16px 0 0;line-height:1.3}
+.intro{color:var(--mute);margin:20px 0 0;padding-bottom:24px;border-bottom:1px solid var(--line);max-width:58ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.btn.p{background:var(--magS);border-color:var(--magS);color:#fff}.btn:hover{opacity:.85}
+.hpic{display:grid;grid-template-rows:minmax(300px,1fr) auto;margin-right:calc(-1*max(5vw,16px))}
+.hpic img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.info{background:var(--blk);color:#fff;padding:24px clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin:0}
+.info dt{color:var(--cyan);font-weight:700;font-size:14px}
+.info dd{margin:2px 0 0;font-size:16px;font-weight:700}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hpic{margin:0 calc(-1*max(5vw,16px));order:-1;grid-template-rows:340px auto}}
+@media(max-width:460px){.info{grid-template-columns:1fr}}
+</style>
+<header class="hero band">
+  <div class="wrap">
+    <div class="htxt">
+      <span class="lab">Digital humanities · cultural heritage · AI and data governance</span>
+      <h1>Ana María López Molina</h1>
+      <p class="sub">How a culture keeps producing itself — and what changes when generative AI enters the picture</p>
+      <p class="intro">For more than a decade I have followed one line of inquiry through museums, municipal archives, a national audit office and the software industry: how culture is recorded, connected, governed and kept alive. My current research asks how communities can hold authority over the AI models that learn from them.</p>
+      <div class="btns">
+        <a class="btn p" href="ai-elder/">AI Elder: current research</a>
+        <a class="btn" href="iavq/">AI Impact and Film at IAVQ</a>
+      </div>
+    </div>
+    <div class="hpic">
+      <img src="img/ana.jpg" alt="Black-and-white portrait of Ana María López Molina">
+      <dl class="info">
+        <div><dt>Based in</dt><dd>Quito, Ecuador</dd></div>
+        <div><dt>Education</dt><dd>MSc Digital Humanities, UCL</dd></div>
+        <div><dt>Now</dt><dd>AI Elder · research proposal</dd></div>
+        <div><dt>Next</dt><dd>IAVQ masterclass · 11 Dec 2026</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<style>
+#research .feature p{color:var(--mute)}
+#research .feature small{color:var(--mag)}
+#research .feature img{aspect-ratio:auto;border-bottom:4px solid var(--magS)}
+#research .go{background:#121212;color:#fff}
+</style>
+<section id="research" class="band">
+  <div class="wrap">
+    <div class="ch"><i>01</i><h2>AI Elder</h2></div>
+    <a class="feature" href="ai-elder/">
+      <img src="img/p/elder.jpg" alt="Diagram of AI Elder: community knowledge and protocols, mapping the opaque, a knowledge graph, a permission check and a language model, with the IAVQ syllabus running across">
+      <div>
+        <small>Current research · MIT Media Lab, Cyborg Psychology</small>
+        <h3>A language model that carries cultural heritage</h3>
+        <p>It follows the community's rules and points beyond itself to the real and the sacred. Built with the Shuar community of Sumak Allpa and students of IAVQ, on Glissant's right to opacity: mapping what exists and who keeps it, without taking what was never given.</p>
+        <span class="go">Open AI Elder →</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<style>
+#featured{background:var(--blk);color:#fff}
+#featured .ch i{color:#ff5cc4}
+.feature{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;text-decoration:none;color:inherit}
+.feature img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:70% 50%;display:block;transition:transform .3s}
+.feature:hover img{transform:scale(1.02)}
+.feature small{display:block;color:#ff5cc4;font-size:13.5px;font-weight:700;margin-bottom:8px}
+.feature h3{font-size:clamp(28px,3.4vw,40px);line-height:1.08}
+.feature p{color:#cfcfd6;margin:14px 0 0;max-width:56ch}
+.feature dl{display:flex;flex-wrap:wrap;gap:6px 28px;margin:18px 0 0}
+.feature dt{color:var(--cyan);font-size:14px;font-weight:700}.feature dd{margin:0;font-weight:700}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#fff;color:#121212;font-weight:700;margin-top:22px}
+@media(max-width:760px){.feature{grid-template-columns:1fr}}
+</style>
+<section id="featured" class="band">
+  <div class="wrap">
+    <div class="ch"><i>02</i><h2>Upcoming</h2></div>
+    <a class="feature" href="iavq/">
+      <img src="img/p/aifilm.jpg" alt="Collage of a vintage film camera merging into a human eye">
+      <div>
+        <small>IAVQ · Learning from the Best · joint masterclass</small>
+        <h3>AI Impact and Film at IAVQ</h3>
+        <p>Hollywood from the Inside, with screenwriter and producer George Richards: how films are developed, financed and sold — and where AI enters the process, from prompt to production.</p>
+        <dl><div><dt>Reference date</dt><dd>Friday 11 December 2026</dd></div><div><dt>Place</dt><dd>Quito · to be confirmed</dd></div></dl>
+        <span class="go">Open the page →</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<style>
+.doors{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:28px 24px}
+.door{display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.door figure{margin:0;aspect-ratio:16/10;overflow:hidden;background:var(--panel);border-bottom:4px solid var(--magS)}
+.door figure img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.door:hover figure img{transform:scale(1.04)}
+.door div{padding:14px 0 0;display:flex;flex-direction:column;flex:1}
+.door small{color:var(--mag);font-size:13.5px;font-weight:700}
+.door h3{margin:4px 0 8px}
+.door p{color:var(--mute);font-size:15.5px;margin:0 0 12px;flex:1}
+.door ul{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.door li{font-size:13px;background:var(--panel);border-radius:999px;padding:3px 10px;color:var(--mute)}
+.door span{font-weight:700;font-size:15px}
+.door:hover h3{color:var(--mag)}
+</style>
+<section id="projects" class="band">
+  <div class="wrap">
+    <div class="ch"><i>03</i><h2>Projects</h2></div>
+    <div class="doors" id="doors"></div>
+  </div>
+</section>
+
+<style>
+#path{background:var(--panel)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;padding:13px 0;border-top:1px solid var(--line)}
+.tl li:first-child{border-top:0}
+.tl time{font-weight:800;font-size:17px;color:var(--mag)}
+.tl b{display:block}.tl span{color:var(--mute);font-size:15.5px}
+.side h4{margin:0 0 6px;font-size:17px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+</style>
+<section id="path" class="band">
+  <div class="wrap">
+    <div class="ch"><i>04</i><h2>Path</h2></div>
+    <div class="two">
+      <div class="track"><span class="lab">Experience</span><ol class="tl" id="tl"></ol></div>
+      <div class="track side">
+        <span class="lab">Education</span>
+        <div class="topic"><h4>MSc Digital Humanities · University College London, 2016</h4><p>SENESCYT Excellence Scholarship. Dissertation on integrating heterogeneous institutional data through graphs.</p></div>
+        <div class="topic"><h4>Art Restoration and Museology · Universidad Tecnológica Equinoccial</h4><p>Thesis on intangible heritage as a pillar of sustainable development.</p></div>
+        <div class="topic"><h4>Doctoral studies · FLACSO Argentina, from 2019</h4><p>Multirelational graphs of culture and the creative economy. Data Science and Analytics, University of Pennsylvania, 2022.</p></div>
+        <div class="topic"><h4>Methods and tools</h4><div class="tags" id="tags"></div></div>
+        <div class="topic"><h4>Languages</h4><p>Spanish (native), English (advanced), French (professional), Italian and Portuguese (basic).</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--blk);color:#e8e8ec;border-top:4px solid var(--magS)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
+footer h2{color:#fff}
+footer p{color:#cfcfd6;max-width:52ch}
+footer dt{color:var(--cyan);font-weight:700;font-size:14px;margin-top:14px}footer dt:first-child{margin-top:0}
+footer dd{margin:2px 0 0;font-weight:700;overflow-wrap:anywhere}
+footer dd a{color:#fff;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4)}
+.fine{grid-column:1/-1;border-top:1px solid #2c2c32;padding-top:18px;font-size:14px;color:#a9a9b3;max-width:none}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+</style>
+<footer id="contact" class="band">
+  <div class="wrap">
+    <div>
+      <h2>Contact</h2>
+      <p>Open to research collaborations, teaching and projects on cultural heritage, creative economies and the governance of AI.</p>
+    </div>
+    <dl>
+      <dt>Email</dt><dd>lmolina.ana@gmail.com</dd>
+      <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/analopezmolina">linkedin.com/in/analopezmolina</a></dd>
+      <dt>GitHub</dt><dd><a href="https://github.com/AMLM">github.com/AMLM</a></dd>
+    </dl>
+    <p class="fine">Partners and collaborators across these projects include the Secretaría de Cultura de Quito, Instituto de la Ciudad de Quito, Centro de Arte Contemporáneo, Universidad Central del Ecuador, Contraloría General del Estado, OLACEFS and IAVQ.</p>
+  </div>
+</footer>
+
+<script>
+{
+const P="";
+const doors=[
+ {t:"AI Impact and Film at IAVQ",y:"2026 · Masterclass",d:"Hollywood from the Inside, with George Richards: the art and business of filmmaking alongside a live demonstration of AI in pre-production.",u:"iavq/",i:"aifilm.jpg",a:"Collage of a film camera and a human eye",k:["Film","Generative AI","Teaching"]},
+ {t:"Sumak Allpa",y:"2026 · Web layout",d:"A website for a Shuar community's ceramics — catalogue, story and mobile layouts — linked to the AI Elder research.",u:"sumak-allpa/",i:"sumak.jpg",a:"Sumak Allpa home page with painted Shuar ceramics on a leaf",k:["Shuar heritage","Web design"]},
+ {t:"Data projects",y:"2022–2024 · Data science",d:"Data science and analytics work, including Michelin-rated restaurants across Europe mapped from her own scraped dataset, and the graph of Quito's creative sectors.",u:"data/",i:"data.jpg",a:"Dot map of Michelin-rated restaurants across Europe",k:["Python","Visualisation","GitHub"]},
+ {t:"Auditing in the Open",y:"2019–2022 · Contraloría General del Estado",d:"An interoperability design for information exchange between audit institutions, and the EUROSAI–OLACEFS workshop on transparency and digital tools.",u:"auditing-in-the-open/",i:"audit.jpg",a:"Workshop board: Transparency, digital tools impact",k:["Data governance","Interoperability","OLACEFS"]},
+ {t:"Creative Economies",y:"2015–2019 · Research",d:"Migrating Ecuador's heritage inventory to graphs, then a computational model of the creative economies of three Centro Histórico neighbourhoods.",u:"creative-economies/",i:"graphs.jpg",a:"Network graph linking heritage domains such as sacred sites, oral traditions and crafts",k:["Graph databases","Network analysis","INPC"]},
+ {t:"Quito's Memory, Digitised",y:"2016–2018 · Secretaría de Cultura",d:"The Centro de la Memoria, the Repositorio Digital and Biblioteca Virtual Quito: museum and library collections opened to the public online.",u:"quitos-memory/",i:"memory.jpg",a:"Nineteenth-century photograph of Quito's cathedral and Plaza Grande",k:["Digital archives","Internet Archive","Metadata"]},
+ {t:"TROPICOS interactive",y:"2012–2014 · First project",d:"Fieldwork in Esmeraldas recording the oral traditions of Afro-descendant communities, a transmedia platform for the Tribeca New Media Fund — and the project that led to UCL.",u:"tropicos/",i:"tropicos.jpg",a:"An elder resting in the doorway of a pale-blue wooden house in Esmeraldas",k:["Oral traditions","Transmedia","Fieldwork"]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('doors').innerHTML=doors.map(d=>`<a class="door" href="${d.u}"><figure><img src="img/p/${d.i}" alt="${esc(d.a)}"></figure><div><small>${esc(d.y)}</small><h3>${esc(d.t)}</h3><p>${esc(d.d)}</p><ul>${d.k.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><span>Visit page →</span></div></a>`).join('');
+const tl=[
+ ["2026","AI Elder","Research proposal on generative AI and living cultural heritage."],
+ ["2021","Pulsiam","Public-safety technology; product development lifecycle manager since 2024."],
+ ["2019","Contraloría General del Estado","International affairs, digital strategy and open government with OLACEFS and INTOSAI."],
+ ["2018","Instituto de la Ciudad de Quito","Senior researcher: computational model of the creative economies."],
+ ["2017","Secretaría de Cultura de Quito","Head of the Digital Repository; lead of the Centro de la Memoria Quito."],
+ ["2016","Centro de Arte Contemporáneo","Memory, information systematisation and digitisation; a master's programme in Cultural Management."],
+ ["2014","University College London","MSc Digital Humanities, with the Complex Systems Modeling Group at Universidad Central."],
+ ["2012","La Pérgola Studio, Guápulo","Gallery and creative space; TROPICOS interactive begins."],
+ ["2006","UNESCO, Culture Unit","Project administration and workshops."]
+];
+document.getElementById('tl').innerHTML=tl.map(r=>`<li><time>${r[0]}</time><div><b>${esc(r[1])}</b><span>${esc(r[2])}</span></div></li>`).join('');
+document.getElementById('tags').innerHTML=["Graph modelling","Ontologies","Semantic networks","Machine learning","Text mining","Digital archives","Metadata","Data governance","Interoperability","Python","R","SQL","Neo4j","PostgreSQL","ArcGIS"].map(t=>`<span>${t}</span>`).join('');
+}
+</script>
+<script>try{history.scrollRestoration='manual'}catch(e){}if(!location.hash){const t=()=>window.scrollTo({top:0,left:0,behavior:'instant'});t();addEventListener('DOMContentLoaded',t);addEventListener('load',t);addEventListener('pageshow',t)}</script>
+</body>
+</html>

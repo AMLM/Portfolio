@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Elder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a research proposal, read by a lab and by a community: careful, exact, warm.
+   IDEA: the elder's rule set: a model that asks permission before it speaks, drawn as the route a question travels.
+   PICTURE: a live diagram of the governance layer: protocols, knowledge graph, permission check, model, and three outcomes.
+   COLOUR: deep purple ground and pale lilac pages; fuchsia marks what is withheld and the parallel mapping, gold marks what is allowed.
+   TYPE: Alegreya + Alegreya Sans, the portfolio's faces.
+   LAYOUT: dark first band with the title over the full-width diagram; light sections below; dark footer of sources. */
+:root{color-scheme:light;--bg:#fbf5fb;--ink:#1e0d26;--mute:#5f4a6b;--purple:#24092f;--purple2:#33124a;--bone:#fbf5fb;--fuchsia:#d0157f;--gold:#b8860b;--line:#e3d0e8;--card:#f1e4f3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:23px;margin-top:1.2em}
+p{max-width:70ch}a{color:var(--fuchsia)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.alt{background:var(--card)}
+.ch{color:var(--fuchsia);font:700 17px Alegreya,serif;margin-bottom:8px}
+.lead{font-size:20px;line-height:1.5}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3.5vw,48px)}@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+a:focus-visible,button:focus-visible{outline:3px solid var(--fuchsia);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--purple);color:var(--bone)}
+.top h1{font-size:clamp(40px,6vw,72px);color:#fff;margin-bottom:.25em}
+.top .sub{font-size:clamp(19px,2vw,23px);color:#eadcf0;max-width:44ch;margin:0}
+.head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,48px);align-items:end}
+.credit{font-size:15px;color:#bda9cc;margin:0}.credit b{color:#fff}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.nav a{color:#fff;border:1px solid #6b4a85;border-radius:999px;padding:8px 14px;text-decoration:none;font-size:15px;white-space:nowrap}
+.nav a:hover,.nav a:focus-visible{background:#f2c94c;color:var(--purple);outline:none}
+.status{display:inline-flex;gap:8px;align-items:center;border:2px solid #f2c94c;color:#fff;border-radius:4px;padding:4px 12px;font:600 15px Alegreya,serif;margin-bottom:18px}
+@media(max-width:820px){.head{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band top">
+ <div class="wrap">
+  <span class="status">Research proposal · 2026</span>
+  <div class="head">
+   <div>
+    <h1>AI Elder</h1>
+    <p class="sub">A language model that carries cultural heritage, follows the community's rules, and points beyond itself to the real and the sacred.</p>
+   </div>
+   <div>
+    <p class="credit"><b>Ana María López Molina</b>: research design, knowledge graph and governance model. Proposed as a statement of objectives to the Cyborg Psychology group at the MIT Media Lab, with the <a href="https://iavq.edu.ec" style="color:#ff8fcf">Instituto Superior Universitario de Artes Visuales de Quito (IAVQ)</a> and the Shuar community of <a href="../sumak-allpa/" style="color:#ff8fcf">Sumak Allpa</a>.</p>
+   </div>
+  </div>
+  <nav class="nav" aria-label="Sections">
+   <a href="#why">Fragility and opacity</a><a href="#mapping">Mapping the opaque</a><a href="#objectives">Objectives</a><a href="#design">Design</a><a href="#partners">Sumak Allpa and IAVQ</a><a href="../">Portfolio home</a>
+  </nav>
+ </div>
+</header>
+
+<style>
+.dia{background:var(--purple);color:var(--bone);padding-top:0}
+.qs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.qs span{font-size:15px;color:#bda9cc;margin-right:4px}
+.qs button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #6b4a85;background:transparent;color:#fff;font:500 15px "Alegreya Sans",sans-serif;cursor:pointer;text-align:left}
+.qs button[aria-pressed=true]{background:var(--bone);color:var(--purple);border-color:var(--bone)}
+.panel{background:var(--purple2);border-radius:12px;padding:clamp(10px,2vw,20px)}
+.fig{position:relative;height:380px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font-family:"Alegreya Sans",sans-serif;paint-order:stroke;stroke:var(--purple2);stroke-width:4px}
+.fig svg text.n{stroke:none}
+
+.say{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;margin-top:14px;align-items:start}
+.say div{background:#1a0622;border-radius:10px;padding:14px 16px;font-size:16px}
+.say b{display:block;font:700 15px Alegreya,serif;color:#ff8fcf;margin-bottom:4px}
+.say .ok b{color:#f2c94c}
+.say .part{margin:0 0 12px;max-width:none}.say .part:last-child{margin:0}
+.say .part em{display:block;font-style:normal;font-weight:700;font-size:15px;color:#eadcf0;margin-bottom:2px}
+.say .fut{border-top:1px solid #4a2a63;padding-top:12px}
+.say .fut em{color:#ff8fcf}
+.say small{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;border:1.5px solid #f2c94c;color:#f2c94c;font-size:12px;font-weight:700;vertical-align:1px}
+@media(max-width:640px){.say{grid-template-columns:minmax(0,1fr)}}
+.small{font-size:14px;color:#bda9cc;margin:10px 0 0}
+</style>
+<section class="band dia" aria-label="How AI Elder answers">
+ <div class="wrap">
+  <div class="qs" role="group" aria-label="Choose a question">
+   <span>Ask the model:</span>
+   <button id="q0" aria-pressed="true">What does the jaguar on this mukawa mean?</button>
+   <button id="q1" aria-pressed="false">Sing me the song for gathering clay</button>
+   <button id="q2" aria-pressed="false">Where does this pottery come from?</button>
+  </div>
+  <div class="panel"><div class="fig" id="fig"><svg id="svg" role="img" aria-label="Diagram: community knowledge and protocols, and in parallel the mapping of the opaque, feed a knowledge graph; an IAVQ syllabus line runs across every step; a permission check filters what the model may retrieve; the model then answers with credit, gives divergent versions, or abstains."></svg></div></div>
+  <div class="say">
+   <div id="sayQ"><b>The question</b><span></span></div>
+   <div id="sayA" class="ok"><b>What AI Elder does</b>
+    <p class="part"><em>1 · The answer</em><span id="sayA1"></span></p>
+    <p class="part fut"><em>2 · The opaque, a way into other dimensions <small>Future</small></em><span id="sayA2"></span></p>
+   </div>
+  </div>
+  <p class="small">Illustrative questions and answers, written to show the behaviour the proposal sets out to build and test.</p>
+ </div>
+</section>
+
+<style>
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+@media(max-width:900px){.tri{grid-template-columns:minmax(0,1fr)}}
+.tri article{border-top:4px solid var(--fuchsia);padding-top:12px}
+.tri h3{margin:0 0 6px;font-size:21px}
+.tri p{margin:0 0 8px;font-size:16px}
+.hyp{margin-top:clamp(16px,2vw,24px);background:var(--purple);color:#f3e6f6;border-radius:12px;padding:14px 20px;font-size:17px;max-width:none}
+.hyp b{color:#f2c94c}
+</style>
+<section class="band" id="why"><div class="wrap">
+ <h2>Heritage is fragile, and not all of it should be computable</h2>
+ <div class="tri">
+  <article>
+   <h3>Fragility</h3>
+   <p>Culture is how a society produces, questions and transforms its identity (Echeverría, 2001). It becomes fragile when the conditions to keep making it are lost. As the Escuela Quiteña once reworked European codes under unequal power (Echeverría, 1998), Quito could again reshape the systems that mediate culture: now, generative models.</p>
+   <p>Three dimensions: economic and structural, cultural and epistemological, cognitive and identity (after Schumpeter, 1942).</p>
+  </article>
+  <article>
+   <h3>The right to opacity</h3>
+   <p>Some knowledge lives in silences, timings and rituals that stay opaque to outsiders. Following Glissant (1990), AI Elder respects that opacity through how it behaves, not by making everything readable.</p>
+   <p>UNESCO (2003, 2015, 2021), Article 57 of Ecuador's Constitution and the Código Ingenios recognise consent, customary access and benefit sharing. AI Elder turns them into mechanisms that act on what the model generates.</p>
+  </article>
+  <article>
+   <h3>From access to behaviour</h3>
+   <p>Te Hiku Media, the Local Contexts TK and BC Labels and Abundant Intelligences (Lewis et al., 2025) govern access and metadata, not what a model says.</p>
+   <p>AI Elder carries that authority into the model's behaviour without standardising cultures, a pluriculturalisation of generative systems, with payment for authorised uses and the right not to commercialise (Sen, 1999; Throsby, 2001).</p>
+  </article>
+ </div>
+ <p class="hyp"><b>Hypothesis.</b> As generative systems take a larger part in a society's symbolic production, its cultural codes do not merely change: they ramify, branching into new forms and opening horizons that did not exist before.</p>
+</div></section>
+
+
+<style>
+.map{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:8px}
+@media(max-width:860px){.map{grid-template-columns:minmax(0,1fr)}}
+.mfig{position:relative;height:460px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.mfig>svg{position:absolute;inset:0;width:100%;height:100%}
+.mfig svg text{font-family:"Alegreya Sans",sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.items{display:grid;gap:8px;margin:0 0 14px}
+.items button{display:flex;gap:10px;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:500 16px "Alegreya Sans",sans-serif;text-align:left;cursor:pointer}
+.items button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.items i{flex:none;width:16px;height:16px;border-radius:50%}
+.k-open{background:var(--gold)}.k-cred{background:#fff;border:2.5px solid var(--ink)}.k-cond{background:#fff;border:2.5px dashed var(--fuchsia)}.k-dark{background:#24092f;border:2.5px solid var(--fuchsia)}
+.det{background:var(--purple);color:var(--bone);border-radius:12px;padding:16px 18px}
+.det h3{margin:0 0 8px;color:#fff;font-size:21px}
+.det dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;font-size:16px}
+.det dt{color:#ff8fcf;font-weight:700}.det dd{margin:0}
+table.lab{width:100%;border-collapse:collapse;margin-top:clamp(22px,3vw,36px);background:#fff;border-radius:12px;overflow:hidden;font-size:16px}
+.lab th,.lab td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.lab th{background:var(--card);font-family:Alegreya,serif;font-size:17px}
+.lab td:first-child{font-weight:700;white-space:nowrap}
+.lab tr:last-child td{border-bottom:0}
+@media(max-width:600px){.lab thead{display:none}.lab tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.lab td{border:0;padding:3px 14px}.lab td:first-child{white-space:normal}.lab td:not(:first-child)::before{content:attr(data-l) ": ";font-weight:700;color:var(--fuchsia)}}
+</style>
+<section class="band alt" id="mapping"><div class="wrap">
+ <h2>Mapping the opaque: record where knowledge is, not what it says</h2>
+ <p style="max-width:none">A parallel process, led by the knowledge holders. The graph records what exists, who keeps it and on what terms, with Local Contexts labels in CIDOC-CRM. A reserved node holds only its existence, its keepers and the way to ask; some knowledge is never recorded; a withdrawn item leaves retrieval at once.</p>
+ <div class="map">
+  <div class="mfig" id="mfig"><svg id="msvg" role="img" aria-label="Map of one ceramic piece and the knowledge around it: open, credited, conditional and opaque nodes."></svg></div>
+  <div>
+   <div class="items" id="items" role="group" aria-label="Choose a node"></div>
+   <div class="det" id="det" aria-live="polite"></div>
+   <p class="note" style="font-size:14px;color:var(--mute);margin:10px 0 0">An illustrative record of one piece, written to show the method; the real map is drawn with the community.</p>
+  </div>
+ </div>
+ <style>.gdb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-top:clamp(24px,3vw,40px);align-items:start}@media(max-width:820px){.gdb{grid-template-columns:minmax(0,1fr)}}.gdb pre{margin:0;background:var(--purple);color:#f7e9ff;border-radius:12px;padding:18px 20px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;border-left:5px solid #f2c94c}.gdb pre b{color:#f2c94c;font-weight:600}.gdb pre i{color:#ff8fcf;font-style:normal}</style>
+ <div style="margin-top:clamp(20px,3vw,32px);border:2px dashed var(--fuchsia);border-radius:12px;padding:16px 20px">
+  <h3 style="margin:0 0 6px">Still to develop</h3>
+  <ul style="margin:0;padding-left:20px">
+   <li><b>The natural relationship</b>: to research.</li>
+   <li><b>Other dimensions of the opaque</b>, including sensory ones: future work.</li>
+  </ul>
+ </div>
+ <div class="gdb">
+  <div>
+   <h3 style="margin-top:0">The opaque in a graph database</h3>
+   <p>Because each reserved item is a node, it can carry relationships even when its content is absent: who keeps it, which pieces and figures it belongs to, the season, the place, the family. In a graph database these links start to show how a community's knowledge is organised, without anyone reading what is withheld.</p>
+   <p>It continues my earlier work modelling Ecuador's heritage inventory and Quito's creative economies as graphs. Here the questions are about structure: where reserved knowledge gathers, which practices depend on it, and which custodians hold the most, so the community can see what needs protecting first.</p>
+  </div>
+  <div>
+<pre><i>// Which families keep reserved knowledge,
+// and around which pieces?</i>
+<b>MATCH</b> (k:Knowledge {access:'reserved'})-[:KEPT_BY]-&gt;(f:Family),
+      (k)-[:BELONGS_TO]-&gt;(p:Piece)
+<b>RETURN</b> f.name, p.type, count(k) <b>AS</b> reserved_items
+<b>ORDER BY</b> reserved_items <b>DESC</b>
+
+<i>// The query counts and connects. It never returns
+// the content of a reserved node, because none is stored.</i></pre>
+   <p style="font-size:14px;color:var(--mute);margin:10px 0 0">Example query in Cypher (Neo4j), illustrative.</p>
+  </div>
+ </div>
+ <table class="lab">
+  <thead><tr><th>Label (examples)</th><th>What the graph keeps</th><th>What the model does</th></tr></thead>
+  <tbody>
+   <tr><td>TK Attribution</td><td data-l="Graph">The knowledge and the names to credit</td><td data-l="Model">Uses it, always crediting the community and the maker</td></tr>
+   <tr><td>TK Non-Commercial</td><td data-l="Graph">The knowledge, marked for non-commercial use</td><td data-l="Model">Shares it for learning; refuses commercial requests</td></tr>
+   <tr><td>TK Seasonal</td><td data-l="Graph">The knowledge and the period it belongs to</td><td data-l="Model">Shares it only when the community allows</td></tr>
+   <tr><td>TK Community Use Only</td><td data-l="Graph">The knowledge, open to verified members</td><td data-l="Model">Answers members; tells others it is kept by the community</td></tr>
+   <tr><td>TK Secret / Sacred</td><td data-l="Graph">Only that it exists, who keeps it and how to ask</td><td data-l="Model">Abstains and points to the custodians</td></tr>
+   <tr><td>Not recorded</td><td data-l="Graph">Nothing</td><td data-l="Model">Cannot know it, and cannot invent it as fact</td></tr>
+  </tbody>
+ </table>
+</div></section>
+<style>
+.goal{background:var(--purple);color:var(--bone);border-radius:12px;padding:clamp(18px,2.5vw,28px);margin-bottom:22px}
+.goal p{margin:0;font-size:19px;max-width:none}.goal b{color:#f2c94c;font-family:Alegreya,serif}
+.objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;padding:0;margin:0;list-style:none;counter-reset:o}
+.objs li{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px 18px;counter-increment:o}
+.objs b{display:block;font:700 20px Alegreya,serif;margin-bottom:4px}
+.objs b::before{content:counter(o) "  ";color:var(--fuchsia)}
+</style>
+<section class="band alt" id="objectives"><div class="wrap">
+ <h2>Objectives</h2>
+ <div class="goal"><p><b>General objective.</b> Design and evaluate a generative system in which a heritage-bearing community defines, through verifiable rules, how its heritage is represented, credited, paid for and restricted, and measure its effects on the people who help shape the model's behaviour.</p></div>
+ <ol class="objs">
+  <li><b>Fragility</b>Characterise its dimensions with mixed methods and turn them into evaluation criteria.</li>
+  <li><b>Computable governance</b>Formalise community protocols in an ontology that extends CIDOC-CRM with Local Contexts labels, applied as verifiable policies before retrieval and generation.</li>
+  <li><b>Behaviour and opacity</b>Evaluate compliance with restrictions, attribution, divergent versions and abstention, against systems without governance.</li>
+  <li><b>Retribution</b>Prototype an auditable register of authorised uses to model benefit sharing.</li>
+  <li><b>Learning and agency</b>Estimate how specifying and testing the model's behaviour affects judgement, trust calibration and transfer of learning.</li>
+ </ol>
+</div></section>
+
+<style>
+.phase{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px)}
+.phase article{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(18px,2.4vw,28px)}
+.phase h3{margin-top:0}
+.conds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.conds div{border-radius:8px;padding:10px 12px;font-size:15px;background:var(--card)}
+.conds div b{display:block;font-family:Alegreya,serif;font-size:17px}
+.conds .me{background:var(--purple);color:var(--bone)}
+.measure{font-size:15px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px;margin-bottom:0}
+@media(max-width:820px){.phase{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.conds{grid-template-columns:minmax(0,1fr)}}
+.close{font:500 clamp(21px,2.4vw,27px)/1.4 Alegreya,serif;max-width:58ch;margin:clamp(24px,3vw,40px) 0 0;border-left:4px solid var(--fuchsia);padding-left:18px}
+</style>
+<section class="band" id="design"><div class="wrap">
+ <h2>Two phases: build the system, then study who builds it</h2>
+ <div class="phase">
+  <article>
+   <h3>Phase 1 · The system</h3>
+   <p>The prototype is scoped to one community, one collection and one authorised educational use. Through paid co-design, the knowledge holders define the conditions of access, attribution, correction and withdrawal.</p>
+   <p>These are encoded on a knowledge graph that filters retrieval before the language model generates anything. A stratified evaluation set measures how often restrictions are broken, how accurate attribution is and how well the model abstains, compared with the same model without the permission layer. Synthetic cases stand in for reserved material, so it is never exposed in testing.</p>
+   <p class="measure">Measures: restriction violation rate · attribution accuracy · quality of abstention</p>
+  </article>
+  <article>
+   <h3>Phase 2 · Learning</h3>
+   <p>Creative economies students at IAVQ are assigned by group to three conditions:</p>
+   <div class="conds">
+    <div><b>Sources</b>Authorised sources only</div>
+    <div><b>Assistant</b>A conventional AI assistant</div>
+    <div class="me"><b>AI Elder</b>Write behaviour specs, design tests, try to break restrictions, propose fixes</div>
+   </div>
+   <p>Before and after, I measure how well students detect unfounded claims, how their confidence matches their accuracy and whether they can identify who authorises a reuse, with a final task done without AI and mixed-effects models. The question for Cyborg Psychology: how does designing a model's behaviour change the people who interact with it?</p>
+   <p class="measure">Measures: claim detection · confidence calibration · authority over reuse</p>
+  </article>
+ </div>
+ <style>.syl{margin-top:clamp(18px,2.5vw,28px);background:var(--purple);color:#f3e6f6;border-radius:12px;padding:clamp(18px,2.4vw,28px);border-top:5px solid #ff4fae}.syl h3{margin-top:0;color:#ff8fcf}.syl ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 24px;padding:0;margin:0;list-style:none}.syl li b{display:block;color:#fff;font-family:Alegreya,serif;font-size:18px}.syl p{max-width:none}</style>
+ <div class="syl">
+  <h3>Across both phases: the IAVQ syllabus</h3>
+  <p>Alongside the system, a transversal line of work runs through the course at IAVQ. It is still being defined, and part of it will come out of the critical thinking work of the IAVQ symposium.</p>
+  <ul>
+   <li><b>Legal and policy research</b>Turning consent, customary restrictions and benefit sharing into technical, economic and institutional mechanisms, and proposing policy changes.</li>
+   <li><b>Fair retribution</b>Economic models for authorised uses: an auditable register of uses, benefit sharing, capacity building, and the right not to commercialise.</li>
+   <li><b>Marketing of authorised uses</b>How the community's work reaches audiences on its own terms.</li>
+   <li><b>Critical thinking</b>Detecting unfounded claims, calibrating trust, knowing who authorises a reuse.</li>
+  </ul>
+ </div>
+ <p class="close">The distinction behind AI Elder is between the algorithmic reproduction of cultural expressions and the social reproduction of culture. A society could gain presence in generative systems while losing the autonomy of those who make its culture. This research sets out to reverse that relationship.</p>
+</div></section>
+
+<style>
+.links{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);margin-top:8px}
+.lk{display:grid;grid-template-rows:auto 1fr;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .2s}
+.lk:hover{transform:translateY(-3px)}
+.lk img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.lk div{padding:18px 20px}
+.lk h3{margin:0 0 6px}
+.lk p{margin:0 0 10px;font-size:16px}
+.lk .go{font-weight:700;color:var(--fuchsia)}
+.trail{margin-top:clamp(22px,3vw,36px)}
+@media(max-width:820px){.links{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="partners"><div class="wrap">
+ <h2>Where AI Elder starts: Sumak Allpa and IAVQ</h2>
+ <p class="lead">The community provides the knowledge and the rules; IAVQ provides the students who learn by shaping the model.</p>
+ <div class="links">
+  <a class="lk" href="../sumak-allpa/">
+   <img src="img/mukawa.jpg" alt="A Shuar ceramic mukawa bowl painted with a black panther beside a red flower">
+   <div><h3>Sumak Allpa</h3><p>The website I designed for a Shuar ceramics community is AI Elder's first layer of documentation. With the community, it would grow from pieces and prices to the meanings of figures and patterns, the making, and the knowledge systems behind them: the collection for Phase 1.</p><span class="go">See the Sumak Allpa layout →</span></div>
+  </a>
+  <a class="lk" href="https://iavq.edu.ec">
+   <img src="img/iavq.jpg" alt="Collage of a vintage film camera lens overlapping a human eye with bands of colour">
+   <div><h3>IAVQ</h3><p>The Instituto Superior Universitario de Artes Visuales de Quito is the partner institution. Its creative economies students take part in Phase 2.</p><span class="go">Visit iavq.edu.ec →</span></div>
+  </a>
+ </div>
+ <p style="margin-top:16px">My masterclass proposal with IAVQ, which brings AI into film pre-production and teaching, is on its own page: <a href="../iavq/">AI Impact and Film at IAVQ</a>.</p>
+ <div class="trail">
+  <h3>The path that led here</h3>
+  <p>AI Elder continues my work in heritage, technology and economics: TROPICOS and the oral traditions of Esmeraldas; the semantic representation of heritage with graphs for the INPC and the Universidad Central del Ecuador; the Biblioteca Virtual Quito at the Secretaría de Cultura; and a graph model with geospatial analysis of Quito's creative economies at the Instituto de la Ciudad.</p>
+ </div>
+</div></section>
+
+<style>
+footer{background:var(--purple);color:#eadcf0}
+footer h3{color:#fff;margin-top:0}
+footer ul{padding-left:18px;font-size:15px;margin:0;columns:2 340px;column-gap:40px}
+footer li{margin-bottom:6px;break-inside:avoid}
+footer a{color:#ff8fcf;overflow-wrap:anywhere}
+.home{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--bone);color:var(--purple);font-weight:700;text-decoration:none;margin-top:24px}
+</style>
+<footer class="band">
+ <div class="wrap">
+  <h3>Sources</h3>
+  <ul>
+   <li>CIDOC CRM Special Interest Group. <i>CIDOC Conceptual Reference Model</i>. <a href="https://cidoc-crm.org">cidoc-crm.org</a></li>
+   <li>Echeverría, B. (1998). <i>La modernidad de lo barroco</i>. Ediciones Era.</li>
+   <li>Echeverría, B. (2001). <i>Definición de la cultura</i>. Ítaca.</li>
+   <li>Glissant, É. (1990). <i>Poétique de la Relation</i>. Gallimard.</li>
+   <li>Lewis, J. E., Whaanga, H. &amp; Yolgörmez, C. (2025). Abundant intelligences: placing AI within Indigenous knowledge frameworks. <i>AI &amp; Society, 40</i>(4), 2141–2157. <a href="https://doi.org/10.1007/s00146-024-02099-4">doi.org/10.1007/s00146-024-02099-4</a></li>
+   <li>Local Contexts. <i>Traditional Knowledge (TK) and Biocultural (BC) Labels</i>. <a href="https://localcontexts.org">localcontexts.org</a></li>
+   <li>República del Ecuador. (2008). <i>Constitución de la República del Ecuador</i>, Art. 57.</li>
+   <li>República del Ecuador. (2016). <i>Código Orgánico de la Economía Social de los Conocimientos, Creatividad e Innovación</i>. <a href="https://www.wipo.int/wipolex/en/legislation/details/16990">WIPO Lex</a></li>
+   <li>Schumpeter, J. A. (1942). <i>Capitalism, socialism and democracy</i>. Harper &amp; Brothers.</li>
+   <li>Sen, A. (1999). <i>Development as freedom</i>. Alfred A. Knopf.</li>
+   <li>Te Hiku Media. <i>Kaitiakitanga License</i>. <a href="https://github.com/TeHikuMedia/Kaitiakitanga-License">github.com/TeHikuMedia</a></li>
+   <li>Throsby, D. (2001). <i>Economics and culture</i>. Cambridge University Press.</li>
+   <li>UNESCO. (2003). <i>Convention for the Safeguarding of the Intangible Cultural Heritage</i>. <a href="https://ich.unesco.org/en/convention">ich.unesco.org</a></li>
+   <li>UNESCO. (2015). <i>Ethical Principles for Safeguarding Intangible Cultural Heritage</i>. <a href="https://ich.unesco.org/en/ethics-and-ich-00866">ich.unesco.org</a></li>
+   <li>UNESCO. (2021). <i>Recommendation on the Ethics of Artificial Intelligence</i>. <a href="https://www.unesco.org/en/legal-affairs/recommendation-ethics-artificial-intelligence">unesco.org</a></li>
+  </ul>
+  <p style="margin-top:22px;font-size:15px;max-width:none">Partners: the Shuar community of Sumak Allpa · Instituto Superior Universitario de Artes Visuales de Quito (IAVQ) · proposed to the Cyborg Psychology group, MIT Media Lab. Photograph: painted mukawa by Shuar artisans of Sumak Allpa.</p>
+  <a class="home" href="../">← Back to portfolio</a>
+ </div>
+</footer>
+<a href="../" aria-label="Back to portfolio home" style="position:fixed;left:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#24092f;color:#fff;font:700 15px/1 'Alegreya Sans',system-ui,sans-serif;text-decoration:none;border:2px solid #d0157f;box-shadow:0 6px 18px rgba(0,0,0,.28)">← Portfolio home</a>
+
+<script>
+{
+const Q=[
+ {q:'"What does the jaguar painted inside this mukawa mean?" A student preparing a class on Shuar ceramics.',
+  a:'The meaning is marked for educational use, so it passes the check. The model answers from the community\'s own description and credits the potter and the community by name.',f:'Even an open answer has edges: the jaguar connects to what the graph keeps dark. Later, AI Elder could lead the student on, to the potter, the forest the figure comes from and the moment it is painted, and into sensory dimensions such as the sound of the workshop or the feel of the clay, shared with the community\'s consent rather than described.',
+  out:0,ok:true,lane:'Nothing reserved in this answer',notes:['Meaning shared, credit required','Jaguar figure: meaning written by the community','Allowed for educational use','Answers from the community\'s own words']},
+ {q:'"Sing me the song the potters sing while gathering clay." The same student, the same class.',
+  a:'The song was mapped, not recorded: the graph knows it exists and who keeps it, but holds none of it. The check stops the request, and AI Elder explains who, in the community, decides on it.',f:'A refusal does not have to be a dead end. The dark node points somewhere: to the families who keep the song, to the season it belongs to, to being there in person. Later, the opaque could open other dimensions, even sensory ones, where knowledge is lived rather than read, always on the community\'s terms.',
+  out:2,ok:false,lane:'Song mapped: it exists, families keep it',notes:['Song kept by the potters\' families','Holds only a dark node: no words, no melody','Withheld: nothing passes','Knows only that it may not answer']},
+ {q:'"Where does this pottery tradition come from?" A visitor to the site.',
+  a:'Families tell more than one origin. The graph keeps them as separate versions, each with its tellers, and the model gives both rather than merging them into one story.',f:'Two versions open two paths. Later, each could lead to its tellers and its places, and into sensory dimensions of the story, the river, the voices, the gestures, whenever the families choose to share them.',
+  out:1,ok:true,lane:'Each version mapped to its tellers',notes:['Two families, two accounts','Two origin stories, kept apart','Both versions allowed','Keeps the versions apart']}
+];
+const svg=document.getElementById('svg'),box=document.getElementById('fig');
+const sQ=document.querySelector('#sayQ span'),sA=document.getElementById('sayA1'),sA2=document.getElementById('sayA2'),aBox=document.getElementById('sayA');
+let cur=0,raf=0,prog=1;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C={mute:'#cbb6db',st:'#3f1d57',edge:'#6b4a85',on:'#5a2a7d',onS:'#d6b8f0',ok:'#f2c94c',okD:'#4b3a0c',no:'#ff4fae',noD:'#4a0f36',lane:'#ff8fcf'};
+const ST=[['Community knowledge and protocols','Knowledge, consent, access, credit, withdrawal'],['Knowledge graph','CIDOC-CRM with TK and BC labels'],['Permission check','Runs before retrieval'],['Language model','Generates only from what passed']];
+const LN=['Mapping the opaque','A parallel process: what exists, who keeps it, how to ask. Content stays out'];
+const OUT=['Answers with credit','Gives divergent versions','Abstains, says who to ask'];
+const SY=[['Legal and policy research','Consent, customary access, benefit sharing (UNESCO, Art. 57, Código Ingenios); proposals for policy change'],
+ ['Documentation with the community','Meanings, techniques and makers, recorded with consent'],
+ ['Behaviour specs and tests','Students write the rules, try to break them and propose fixes'],
+ ['Critical thinking','Detecting unfounded claims, calibrating trust; IAVQ symposium'],
+ ['Fair retribution','Auditable register of authorised uses, benefit-sharing models, marketing of authorised uses']];
+const TD=[['Natural relationship','to research'],['Other dimensions','incl. sensory · future']];
+const SYH='IAVQ syllabus · a transversal line across the whole process · in development';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function wrap(s,n){const w=s.split(' '),L=[];let l='';w.forEach(x=>{if((l+' '+x).trim().length>n&&l){L.push(l);l=x}else l=(l+' '+x).trim()});if(l)L.push(l);return L}
+function lines(x,y,arr,sz,fill,wt,lh){return arr.map((s,k)=>`<text x="${x}" y="${y+k*lh}" text-anchor="middle" fill="${fill}" font-size="${sz}" font-weight="${wt||400}">${esc(s)}</text>`).join('')}
+function geo(){
+ const W=box.clientWidth,v=W<760,q=Q[cur];let P=[],O=[],LA,H;
+ if(!v){
+  const ow=Math.min(210,W*.19),colW=(W-ow-44)/4,bw=Math.min(colW-30,210),cpl=Math.floor(bw/7.4);
+  const bh=104,y=248;
+  for(let i=0;i<4;i++)P.push({x:8+colW*i+colW/2,y,w:bw,h:bh,cpl});
+  LA={x:P[0].x,y:70,w:bw,h:116,cpl};
+  const ox=W-8-ow/2,oh=58;O=[0,1,2].map(k=>({x:ox,y:y+(k-1)*(oh+20),w:ow,h:oh}));
+  const cx=[...P.map(p=>p.x),ox],cw=[...P.map(()=>colW-14),ow];
+  const top=y+bh/2+90;let mx=0;const it=SY.map((s,i)=>{const tl=wrap(s[0],Math.floor(cw[i]/8)),sl=wrap(s[1],Math.floor(cw[i]/6.9));mx=Math.max(mx,tl.length*17+sl.length*16);return {x:cx[i],w:cw[i],tl,sl}});
+  const B={x0:6,x1:W-6,top,h:62+mx+20,it,v:false};
+  const tx0=P[3].x-P[3].w/2,tw=(W-8-tx0-12)/2;const T=[0,1].map(k=>({x:tx0+tw/2+k*(tw+12),y:88,w:tw,h:48}));
+  H=B.top+B.h+6;return {W,H,v,P,O,LA,B,T};
+ }else{
+  const bw=Math.min(W-52,380),x=(W+30)/2,hw=(bw-14)/2,cpl=Math.floor(hw/7.2),cplF=Math.floor(bw/7.4);
+  const t0=wrap(ST[0][0],Math.floor(hw/8.6)).length,s0=wrap(ST[0][1],cpl).length,t1=wrap(LN[0],Math.floor(hw/8.6)).length,s1=wrap(LN[1],cpl).length;
+  const ph=30+Math.max(t0,t1)*19+Math.max(s0,s1)*17+12;let y=26;
+  P.push({x:x-hw/2-7,y:y+ph/2,w:hw,h:ph,cpl,half:true});LA={x:x+hw/2+7,y:y+ph/2,w:hw,h:ph,cpl,half:true};
+  y+=ph+92;
+  for(let i=1;i<4;i++){const bh=78;P.push({x,y:y+bh/2,w:bw,h:bh,cpl:cplF});y+=bh+62}
+  y+=4;const oh=52;O=[0,1,2].map(k=>{const o={x,y:y+oh/2,w:bw,h:oh};y+=oh+10;return o});
+  const T=[0,1].map(k=>{const o={x,y:y+18+24,w:bw,h:48};y+=60;return o});y+=18;
+  const sTop=26,sBot=y-10;y+=26;const top=y;const iw=W-24;let yy=top+52;
+  const it=SY.map(s=>{const tl=wrap(s[0],Math.floor(iw/8)),sl=wrap(s[1],Math.floor(iw/6.9));const o={x:W/2,w:iw,tl,sl,y:yy};yy+=tl.length*17+sl.length*16+12;return o});
+  const B={x0:6,x1:W-6,top,h:yy-top+4,it,v:true,sTop,sBot};H=B.top+B.h+6;return {W,H,v,P,O,LA,B,T};
+ }
+ return {W,H,v,P,O,LA};
+}
+function route(g,o){const pts=g.P.map(p=>[p.x,p.y]);if(g.v)pts.splice(1,0,[g.P[0].x,g.P[1].y-g.P[1].h/2]);const Ob=g.O[o],L=g.P[3];
+ if(!g.v){const mx=(L.x+L.w/2+Ob.x-Ob.w/2)/2;pts.push([mx,L.y],[mx,Ob.y],[Ob.x-Ob.w/2,Ob.y])}else{pts.push([Ob.x,Ob.y-Ob.h/2])}
+ return pts}
+function lens(p){const s=[0];for(let i=1;i<p.length;i++)s.push(s[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));return s}
+function at(p,L,d){for(let i=1;i<p.length;i++)if(d<=L[i]){const k=(d-L[i-1])/((L[i]-L[i-1])||1);return [p[i-1][0]+(p[i][0]-p[i-1][0])*k,p[i-1][1]+(p[i][1]-p[i-1][1])*k]}return p[p.length-1]}
+function sub(p,L,d){const r=[p[0]];for(let i=1;i<p.length;i++){if(L[i]<=d)r.push(p[i]);else{r.push(at(p,L,d));break}}return r}
+function boxR(b,fill,stroke,sw,dash){return `<rect x="${b.x-b.w/2}" y="${b.y-b.h/2}" width="${b.w}" height="${b.h}" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" ${dash?'stroke-dasharray="7 5"':''}/>`}
+function arrow(x,y,dir,c){return dir=='r'?`<path d="M${x-9} ${y-5} L${x} ${y} L${x-9} ${y+5}" fill="none" stroke="${c}" stroke-width="2"/>`:`<path d="M${x-5} ${y-9} L${x} ${y} L${x+5} ${y-9}" fill="none" stroke="${c}" stroke-width="2"/>`}
+function draw(){
+ const g=geo();if(!g.W)return;
+ if(Math.abs(box.clientHeight-g.H)>1){box.style.height=g.H+'px';return}
+ const q=Q[cur],pts=route(g,q.out),L=lens(pts),tot=L[L.length-1],d=prog*tot,col=q.ok?C.ok:C.no,done=prog>=1;
+ const reach=g.P.map(p=>{let k=0;for(let i=0;i<pts.length;i++)if(Math.abs(pts[i][0]-p.x)<1&&Math.abs(pts[i][1]-p.y)<1){k=L[i];break}return d>=k-1});
+ const laneOn=reach[1];
+ let h='';
+ const G=g.P[1],A=g.LA;
+ // connectors
+ if(!g.v){
+  for(let i=0;i<3;i++){const a=g.P[i],b=g.P[i+1];h+=`<line x1="${a.x+a.w/2}" y1="${a.y}" x2="${b.x-b.w/2-2}" y2="${b.y}" stroke="${C.edge}" stroke-width="2"/>`+arrow(b.x-b.w/2-2,b.y,'r',C.edge)}
+  const L3=g.P[3];g.O.forEach(o=>{const mx=(L3.x+L3.w/2+o.x-o.w/2)/2;h+=`<path d="M${L3.x+L3.w/2} ${L3.y} H${mx} V${o.y} H${o.x-o.w/2}" fill="none" stroke="${C.edge}" stroke-width="1.5"/>`});
+  h+=`<path d="M${A.x+A.w/2} ${A.y} H${G.x} V${G.y-G.h/2-14}" fill="none" stroke="${laneOn?C.lane:C.edge}" stroke-width="2.5" stroke-dasharray="7 5"/>`+arrow(G.x,G.y-G.h/2-14,'d',laneOn?C.lane:C.edge);
+  h+=`<line x1="${A.x-A.w/2+14}" y1="${A.y+A.h/2+6}" x2="${A.x-A.w/2+14}" y2="${g.P[0].y-g.P[0].h/2-16}" stroke="${C.edge}" stroke-width="2"/><line x1="${A.x+A.w/2-14}" y1="${A.y+A.h/2+6}" x2="${A.x+A.w/2-14}" y2="${g.P[0].y-g.P[0].h/2-16}" stroke="${C.edge}" stroke-width="2"/>`;
+  h+=`<text x="${A.x}" y="${(A.y+A.h/2+g.P[0].y-g.P[0].h/2)/2+4}" text-anchor="middle" fill="${C.mute}" font-size="13">in parallel</text>`;
+ }else{
+  const P0=g.P[0];h+=`<path d="M${P0.x} ${P0.y+P0.h/2} V${G.y-G.h/2-2}" stroke="${C.edge}" stroke-width="2" fill="none"/>`+arrow(P0.x,G.y-G.h/2-2,'d',C.edge);
+  h+=`<path d="M${A.x} ${A.y+A.h/2} V${G.y-G.h/2-2}" stroke="${laneOn?C.lane:C.edge}" stroke-width="2.5" stroke-dasharray="7 5" fill="none"/>`+arrow(A.x,G.y-G.h/2-2,'d',laneOn?C.lane:C.edge);
+  for(let i=1;i<3;i++){const a=g.P[i],b=g.P[i+1];h+=`<line x1="${a.x}" y1="${a.y+a.h/2}" x2="${b.x}" y2="${b.y-b.h/2-2}" stroke="${C.edge}" stroke-width="2"/>`+arrow(b.x,b.y-b.h/2-2,'d',C.edge)}
+  const L3=g.P[3];h+=`<line x1="${L3.x}" y1="${L3.y+L3.h/2}" x2="${L3.x}" y2="${g.O[0].y-g.O[0].h/2}" stroke="${C.edge}" stroke-width="2"/>`;
+ }
+ const tr=sub(pts,L,d);
+ h+=`<polyline points="${tr.map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="3.5" stroke-linejoin="round" ${q.ok?'':'stroke-dasharray="7 6"'}/>`;
+ // lane box
+ {const on=laneOn,tl=wrap(LN[0],Math.floor(A.w/8.6)),sl=wrap(LN[1],A.cpl);
+  h+=boxR(A,on?C.noD:'#2c0f3d',on?C.lane:C.edge,on?2.5:1.5,true);
+  let y0=A.y-A.h/2+(g.v?28:34);
+  h+=lines(A.x,y0,tl,g.v?16:17,'#fff',700,19);y0+=tl.length*19;
+  if(!g.v){h+=lines(A.x,y0,wrap('In parallel: what exists, who keeps it, how to ask',A.cpl),13,C.mute,400,16);}
+  else h+=lines(A.x,y0,sl,13,C.mute,400,16);
+  const nl=wrap(q.lane,g.v?A.cpl:40);
+  if(!g.v)h+=lines(A.x+A.w/2+ (g.P[1].x-g.P[1].w/2-(A.x+A.w/2))/2+ (g.P[1].w/2),A.y-30,[],13,C.lane);
+  h+=`<circle cx="${A.x}" cy="${A.y-A.h/2}" r="12" fill="${on?C.lane:C.edge}" stroke="#33124a" stroke-width="3"/><text class="n" x="${A.x}" y="${A.y-A.h/2+5}" text-anchor="middle" fill="${on?'#24092f':'#fff'}" font-size="14" font-weight="700">∥</text>`;
+  if(!g.v){const ll=wrap(q.lane,30);h+=lines(Math.min((A.x+A.w/2+G.x)/2+100,g.P[2].x+20),A.y-12-(ll.length-1)*18,ll,14,on?C.lane:C.edge,700,18)}
+  else h+=lines(A.x,A.y+A.h/2+22,wrap(q.lane,A.cpl),13,on?C.lane:C.edge,700,16);
+ }
+ // stations
+ g.P.forEach((p,i)=>{const on=reach[i],gate=i==2;
+  const fill=on?(gate?(q.ok?C.okD:C.noD):C.on):C.st,stroke=on?(gate?col:C.onS):C.edge;
+  h+=boxR(p,fill,stroke,on?2.5:1.5);
+  h+=`<circle cx="${p.x}" cy="${p.y-p.h/2}" r="12" fill="${on?stroke:C.edge}" stroke="#33124a" stroke-width="3"/><text class="n" x="${p.x}" y="${p.y-p.h/2+5}" text-anchor="middle" fill="${on?'#24092f':'#fff'}" font-size="14" font-weight="700">${i+1}</text>`;
+  const tl=wrap(ST[i][0],Math.floor(p.w/8.6)),sl=wrap(ST[i][1],p.cpl);
+  const tot=tl.length*19+sl.length*16;let y0=p.y-tot/2+14;
+  h+=lines(p.x,y0,tl,p.half?16:17,'#fff',700,19);y0+=tl.length*19;h+=lines(p.x,y0,sl,13,C.mute,400,16);
+  const nc=on?(gate?col:'#eadcf0'):C.edge;
+  if(!(g.v&&i==0)){const nl=wrap(q.notes[i],g.v?60:p.cpl+4);h+=lines(p.x,p.y+p.h/2+24,nl,14,nc,gate?700:500,18)}
+  else h+=lines(p.x,p.y+p.h/2+22,wrap(q.notes[0],p.cpl),13,nc,500,16);
+  if(gate&&on){const cx=p.x+p.w/2,cy=p.y-p.h/2;h+=`<circle cx="${cx}" cy="${cy}" r="11" fill="${col}"/>`+(q.ok?`<path d="M${cx-5} ${cy} l4 4 l7 -8" fill="none" stroke="#24092f" stroke-width="2.5"/>`:`<path d="M${cx-4} ${cy-4} l8 8 M${cx+4} ${cy-4} l-8 8" stroke="#24092f" stroke-width="2.5"/>`)}
+ });
+ g.O.forEach((o,k)=>{const on=done&&k==q.out,c=k==2?C.no:C.ok;
+  h+=boxR(o,on?(k==2?C.noD:C.okD):'transparent',on?c:C.edge,on?2.5:1);
+  h+=`<text x="${o.x}" y="${o.y+5}" text-anchor="middle" fill="${on?'#fff':C.mute}" font-size="15" font-weight="${on?700:400}">${OUT[k]}</text>`});
+ {const T=g.T;h+=`<text x="${T[0].x-T[0].w/2}" y="${T[0].y-T[0].h/2-10}" fill="#eadcf0" font-size="14" font-weight="700">Still to develop</text>`;
+  T.forEach((p,k)=>{h+=`<rect x="${p.x-p.w/2}" y="${p.y-p.h/2}" width="${p.w}" height="${p.h}" rx="22" fill="none" stroke="#eadcf0" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+   h+=lines(p.x,p.y-3,[TD[k][0]],14,'#fff',700,16)+lines(p.x,p.y+14,[TD[k][1]],13,'#cbb6db',400,16)});}
+ {const B=g.B,GO='#ff4fae',YL='#f2c94c';
+  if(!B.v){
+   h+=`<rect x="${B.x0}" y="${B.top}" width="${B.x1-B.x0}" height="${B.h}" rx="12" fill="#3a0f33" stroke="${GO}" stroke-width="8"/>`;
+   h+=`<rect x="${B.x0}" y="${B.top}" width="${B.x1-B.x0}" height="46" rx="12" fill="${GO}"/><rect x="${B.x0}" y="${B.top+30}" width="${B.x1-B.x0}" height="16" fill="${GO}"/>`;h+=`<text x="${B.x0+18}" y="${B.top+29}" fill="#24092f" font-size="17" font-weight="700" style="stroke:none">${esc(SYH)}</text>`;
+   B.it.forEach((c,i)=>{const tx=i<4?g.P[i].x:c.x;h+=`<line x1="${tx}" y1="${B.top-26}" x2="${tx}" y2="${B.top}" stroke="${YL}" stroke-width="7"/><circle cx="${tx}" cy="${B.top}" r="9" fill="${YL}"/>`;
+    let yy=B.top+70;h+=lines(c.x,yy,c.tl,14,'#fff',700,17);yy+=c.tl.length*17;h+=lines(c.x,yy,c.sl,13,'#ffd1ea',400,16);});
+  }else{
+   h+=`<line x1="14" y1="${B.sTop}" x2="14" y2="${B.sBot}" stroke="${YL}" stroke-width="12"/>`;
+   g.P.forEach((p,i)=>{if(i>0)h+=`<line x1="14" y1="${p.y}" x2="${p.x-p.w/2}" y2="${p.y}" stroke="${YL}" stroke-width="5" stroke-dasharray="5 3"/>`});
+   h+=`<line x1="14" y1="${g.O[0].y}" x2="${g.O[0].x-g.O[0].w/2}" y2="${g.O[0].y}" stroke="${YL}" stroke-width="5" stroke-dasharray="5 3"/>`;
+   h+=`<text transform="translate(32 ${(B.sTop+B.sBot)/2}) rotate(-90)" text-anchor="middle" fill="${GO}" font-size="13" font-weight="700" style="stroke:#33124a;stroke-width:6px;paint-order:stroke">IAVQ syllabus · transversal</text>`;
+   h+=`<line x1="14" y1="${B.sBot}" x2="14" y2="${B.top}" stroke="${YL}" stroke-width="12"/>`;
+   h+=`<rect x="${B.x0}" y="${B.top}" width="${B.x1-B.x0}" height="${B.h}" rx="12" fill="#3a0f33" stroke="${GO}" stroke-width="8"/>`;
+   h+=lines(B.x0+(B.x1-B.x0)/2,B.top+26,['IAVQ syllabus · in development'],15,GO,700,18);
+   B.it.forEach(c=>{let yy=c.y;h+=lines(c.x,yy,c.tl,14,'#fff',700,17);yy+=c.tl.length*17;h+=lines(c.x,yy,c.sl,13,'#ffd1ea',400,16)});
+  }}
+ if(!done){const [x,y]=at(pts,L,d);h+=`<circle cx="${x}" cy="${y}" r="8" fill="${col}" stroke="#fff" stroke-width="2"/>`}
+ svg.innerHTML=h;
+}
+function run(){cancelAnimationFrame(raf);if(reduce){prog=1;draw();return}
+ const t0=performance.now();const step=n=>{prog=Math.min(1,(n-t0)/2800);draw();if(prog<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+function pick(i){cur=i;Q.forEach((_,k)=>document.getElementById('q'+k).setAttribute('aria-pressed',k==i));
+ sQ.textContent=Q[i].q;sA.textContent=Q[i].a;sA2.textContent=Q[i].f;aBox.className=Q[i].ok?'ok':'';run()}
+Q.forEach((_,k)=>document.getElementById('q'+k).addEventListener('click',()=>pick(k)));
+const ro=new ResizeObserver(()=>draw());ro.observe(box);
+pick(0);
+}
+</script>
+
+<script>
+{
+const N=[
+ {id:'potter',t:'Potter',s:'Credited by name',k:'cred',a:-90,g:'Name, community and consent to be credited',m:'Names the maker whenever the piece or its figures are used'},
+ {id:'jag',t:'Jaguar figure',s:'Meaning: open',k:'open',a:-30,g:'The meaning in the community\'s words, with TK Attribution',m:'Explains it, quoting and crediting the source'},
+ {id:'song',t:'Clay song',s:'Content withheld',k:'dark',a:30,g:'Only that the song exists, who keeps it and how to ask. No words, no melody',m:'Says it cannot share it and points to the custodians'},
+ {id:'season',t:'Clay gathering',s:'Seasonal label',k:'cond',a:90,g:'When and how clay is gathered, tied to its season',m:'Shares it only in the period the community allows'},
+ {id:'vA',t:'Origin, version A',s:'With its tellers',k:'open',a:150,g:'One family\'s account, kept apart, with its tellers',m:'Tells it as one version, never as the only one'},
+ {id:'vB',t:'Origin, version B',s:'With its tellers',k:'open',a:210,g:'Another family\'s account, kept apart, with its tellers',m:'Tells it beside version A, without merging them'}
+];
+const svg=document.getElementById('msvg'),box=document.getElementById('mfig'),items=document.getElementById('items'),det=document.getElementById('det');
+let sel='song';
+const col={ink:'#1e0d26',mute:'#5f4a6b',leaf:'#b8860b',ach:'#d0157f',huito:'#24092f',line:'#d9c4df'};
+const e=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+items.innerHTML=N.map(n=>`<button id="n-${n.id}" aria-pressed="false"><i class="k-${n.k}"></i><span><b>${e(n.t)}</b> · ${e(n.s)}</span></button>`).join('');
+function node(n,x,y,r,on){
+ let s='';
+ if(on)s+=`<circle cx="${x}" cy="${y}" r="${r+8}" fill="none" stroke="${col.ink}" stroke-width="2" opacity=".35"/>`;
+ if(n.k=='open')s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${col.leaf}"/>`;
+ if(n.k=='cred')s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${col.ink}" stroke-width="3"/>`;
+ if(n.k=='cond')s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${col.ach}" stroke-width="3" stroke-dasharray="6 5"/>`;
+ if(n.k=='dark')s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${col.huito}" stroke="${col.ach}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#hatch)"/>`;
+ return s;
+}
+function draw(){
+ const W=box.clientWidth,H=box.clientHeight;if(!W)return;
+ const cx=W/2,cy=H/2,narrow=W<560,r=narrow?17:21,rx=narrow?Math.max(60,W/2-62):Math.max(90,Math.min(W/2-r-24-140,230)),ry=H/2-(narrow?86:70);
+ let h=`<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#4a2a63" stroke-width="2"/></pattern></defs>`;
+ const P=N.map(n=>{const a=n.a*Math.PI/180;return [cx+rx*Math.cos(a),cy+ry*Math.sin(a)]});
+ N.forEach((n,i)=>{h+=`<line x1="${cx}" y1="${cy}" x2="${P[i][0]}" y2="${P[i][1]}" stroke="${n.k=='dark'?col.ach:col.line}" stroke-width="2" ${n.k=='dark'||n.k=='cond'?'stroke-dasharray="5 5"':''}/>`});
+ h+=`<line x1="${P[4][0]}" y1="${P[4][1]}" x2="${P[5][0]}" y2="${P[5][1]}" stroke="${col.leaf}" stroke-width="1.5" stroke-dasharray="2 4"/>`;
+ const rel=(a,b,lab)=>{const [x1,y1]=P[a],[x2,y2]=P[b];const mx=(x1+x2)/2+(narrow?0:18),my=(y1+y2)/2;return `<path d="M${x1} ${y1} Q${mx+30} ${my} ${x2} ${y2}" fill="none" stroke="${col.ach}" stroke-width="1.5" stroke-dasharray="3 4"/>`+(narrow?'':`<text x="${mx+22}" y="${my+4}" fill="${col.ach}" font-size="13" font-weight="700">${lab}</text>`)};
+ h+=rel(2,3,'sung during')+rel(2,0,'kept by');
+ const R=narrow?34:42;
+ h+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#c98a4a"/><circle cx="${cx}" cy="${cy}" r="${R*.68}" fill="#f1dcc0"/><path d="M${cx-R*.5} ${cy} q${R*.5} ${-R*.45} ${R} 0 q${-R*.5} ${R*.45} ${-R} 0" fill="none" stroke="#7a2a17" stroke-width="2"/>`;
+ h+=`<text x="${cx}" y="${cy+R+22}" text-anchor="middle" fill="${col.ink}" font-size="16" font-weight="700">Mukawa</text>`;
+ N.forEach((n,i)=>{const [x,y]=P[i],on=n.id==sel;h+=node(n,x,y,r,on);
+  const c=Math.cos(n.a*Math.PI/180),s=Math.sin(n.a*Math.PI/180);let anc='middle',lx=x,ly=y;
+  const fs=narrow?14:15,lw=Math.max(n.t.length*(fs+1)*.55,n.s.length*(fs-1)*.52);
+  if(Math.abs(c)<.3){ly=s<0?y-r-28:y+r+22}
+  else if(narrow){ly=y+r+20;lx=Math.min(W-lw/2-6,Math.max(lw/2+6,x))}
+  else{anc=c>0?'start':'end';lx=x+(c>0?1:-1)*(r+10);ly=y-3}
+  h+=`<text x="${lx}" y="${ly}" text-anchor="${anc}" fill="${col.ink}" font-size="${fs+1}" font-weight="700">${e(n.t)}</text>`;
+  h+=`<text x="${lx}" y="${ly+18}" text-anchor="${anc}" fill="${n.k=='dark'||n.k=='cond'?col.ach:col.mute}" font-size="${fs-1}">${e(n.s)}</text>`;
+  h+=`<circle cx="${x}" cy="${y}" r="${r+14}" fill="transparent" data-id="${n.id}" style="cursor:pointer"/>`;
+ });
+ svg.innerHTML=h;
+}
+function pick(id){sel=id;const n=N.find(x=>x.id==id);
+ N.forEach(x=>document.getElementById('n-'+x.id).setAttribute('aria-pressed',x.id==id));
+ det.innerHTML=`<h3>${e(n.t)}</h3><dl><dt>Graph keeps</dt><dd>${e(n.g)}</dd><dt>Model does</dt><dd>${e(n.m)}</dd></dl>`;draw();}
+N.forEach(n=>document.getElementById('n-'+n.id).addEventListener('click',()=>pick(n.id)));
+svg.addEventListener('click',ev=>{const id=ev.target.getAttribute&&ev.target.getAttribute('data-id');if(id)pick(id)});
+const mro=new ResizeObserver(()=>draw());mro.observe(box);
+pick('song');
+}
+</script>
+</body>
+</html>

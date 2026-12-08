@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sumak Allpa · Web Layout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a designer's case study for a Shuar ceramics community — warm, careful, close to the clay.
+   IDEA: the potter's table: the website laid out like finished pieces set out to be seen.
+   PICTURE: browser and phone mockups of the real layout, then the ceramics themselves.
+   COLOUR and TYPE: mustard ground, deep forest band, clay red accent; Alegreya + Alegreya Sans.
+   LAYOUT: forest header band with mockups, five numbered chapters on mustard, forest footer of sources. */
+:root{color-scheme:light;--bg:#d9a62e;--ink:#2a1c0c;--mute:#5a4220;--deep:#173f33;--clay:#9c2f1b;--card:#f3dc9c;--soft:#e6bd55;--line:#b98a1f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(30px,4vw,46px)}h3{font-size:24px;margin-top:1.4em}
+p{max-width:70ch}a{color:var(--clay)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.alt{background:var(--soft)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+figure{margin:0}figcaption,.note{font-size:14px;color:var(--mute);margin-top:8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.ch{color:var(--clay);font:700 17px Alegreya,serif;margin-bottom:8px}
+.lead{font-size:19px}
+button{font:15px "Alegreya Sans",sans-serif}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.browser{background:#fff;border-radius:10px;box-shadow:0 18px 40px rgba(42,28,12,.28);overflow:hidden;border:1px solid rgba(0,0,0,.12)}
+.browser .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#ece7da;border-bottom:1px solid #d6cfbe}
+.browser .bar i{width:10px;height:10px;border-radius:50%;background:#d6cfbe;display:block}
+.browser .bar span{flex:1;margin-left:10px;background:#fff;border-radius:6px;font-size:12px;color:#7d6852;padding:3px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.browser img{display:block;width:100%;height:auto}
+.phone{background:#1c1712;border-radius:30px;padding:9px;box-shadow:0 18px 40px rgba(42,28,12,.35)}
+.phone img{display:block;width:100%;height:auto;border-radius:22px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);color:#fff}
+.top .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,48px);align-items:center}
+.top h1{font-size:clamp(34px,4.6vw,54px);color:#fff}
+.label{display:inline-block;border:2px solid #fff;padding:4px 12px;border-radius:4px;font-family:Alegreya,serif;font-size:15px;margin-bottom:18px}
+.top p{color:#dce9e2}.top .credit{font-size:14px;color:#b9d2c6}.top .credit b{color:#fff}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.nav a{color:#fff;border:1px solid #6f9a89;border-radius:999px;padding:8px 14px;text-decoration:none;font-size:15px}.nav a:hover,.nav a:focus-visible{background:var(--bg);color:var(--ink);outline:none}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}.stats div{border-top:2px solid var(--bg);padding-top:6px}.stats b{display:block;font:700 clamp(24px,3vw,34px)/1.1 Alegreya,serif;color:#fff}.stats span{font-size:14px;color:#b9d2c6}
+.stage{position:relative;padding:0 8% 9% 0}
+.stage .phone{position:absolute;right:0;bottom:0;width:26%}
+@media(max-width:900px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band top">
+ <div class="wrap">
+  <div>
+   <span class="label">Sumak Allpa · Shuar community, Ecuadorian Amazon</span>
+   <h1>Sumak Allpa: a website for a Shuar ceramics community</h1>
+   <p>The layout and design of a website for a Shuar community in the Amazon: a storefront for their ceramics, the stories behind the pieces and the workshops they offer. It is also the first layer of the visual documentation that my research proposal, AI Elder, sets out to extend.</p>
+   <p class="credit"><b>Ana María López Molina</b>: information architecture, layout, visual design and WordPress theme. Pieces: artisans of the Shuar community.</p>
+   <div class="stats">
+    <div><b>3</b><span>views in one page: home, catalogue and story</span></div>
+    <div><b>11</b><span>home sections, each editable by the community</span></div>
+    <div><b>16</b><span>photographs of the community's pieces</span></div>
+   </div>
+   <nav class="nav" aria-label="Chapters"><a href="#layout">1 · The layout</a><a href="#views">2 · Three views</a><a href="#system">3 · Design system</a><a href="#pieces">4 · The pieces</a><a href="#archive">5 · From storefront to archive</a></nav>
+  </div>
+  <div class="stage">
+   <div class="browser"><div class="bar"><i></i><i></i><i></i><span>sumakallpa · Inicio</span></div><img src="img/site-home.jpg" alt="Desktop mockup of the Sumak Allpa home page: a leaf-shaped painted ceramic dish on large green leaves behind the title Preservando el Alma de la Amazonía" width="1440" height="900"></div>
+   <div class="phone"><img src="img/phone-home.jpg" alt="Phone mockup of the same home page" width="780" height="1688"></div>
+  </div>
+ </div>
+</header>
+
+<style>
+.lay{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:18px}
+@media(max-width:860px){.lay{grid-template-columns:minmax(0,1fr)}}
+.scrollshot{height:min(640px,75vh);overflow-y:auto;overscroll-behavior:contain}
+.secs{list-style:none;padding:0;margin:0;counter-reset:s}
+.secs li{counter-increment:s}
+.secs button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;width:100%;padding:9px 12px;border-radius:8px;min-height:44px}
+.secs button::before{content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--card);font-weight:700;font-size:13px;color:var(--deep)}
+.secs button b{display:block;font-family:Alegreya,serif;font-size:18px;line-height:1.2}
+.secs button small{display:block;color:var(--mute);font-size:14px;line-height:1.35}
+.secs button:hover{background:var(--soft)}
+.secs button.on{background:var(--deep);color:#fff}.secs button.on small{color:#cfe0d8}.secs button.on::before{background:var(--bg);color:var(--ink)}
+.secs button:focus-visible{outline:3px solid var(--clay)}
+</style>
+<section class="band" id="layout"><div class="wrap">
+ <div class="ch">Chapter 1</div>
+ <h2>The layout: one long page, read like a walk through the workshop</h2>
+ <div class="two">
+  <p class="lead">The home page moves from the land to the hands to the object: who the community is, what it values, how the clay is worked, and only then the pieces and how to reach the makers.</p>
+  <p>The whole site is a single page. Inicio, Catálogo and Nuestra Historia swap in place with a short fade instead of reloading, so the cart and the WhatsApp button stay with the visitor. Orders go out as a WhatsApp message, so the community needs no payment gateway. Every text, image and section can be changed from the WordPress Customizer without touching code.</p>
+ </div>
+ <div class="lay">
+  <div class="browser"><div class="bar"><i></i><i></i><i></i><span>sumakallpa · Inicio, full page</span></div><div class="scrollshot" id="shot" tabindex="0" aria-label="Full home page, scrollable"><img src="img/site-home-full.jpg" alt="The full Sumak Allpa home page from top to bottom" width="1000" height="5253"></div></div>
+  <ol class="secs" id="secs"></ol>
+ </div>
+ <p class="note">Select a section to scroll the page to it. Photographs are provisional, taken from the community's own pieces.</p>
+</div></section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
+.tabs button{min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.vw{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:end}
+@media(max-width:700px){.vw{grid-template-columns:minmax(0,1fr)}.vw .phone{max-width:240px;margin:0 auto}}
+</style>
+<section class="band alt" id="views"><div class="wrap">
+ <div class="ch">Chapter 2</div>
+ <h2>Three views, desktop and phone</h2>
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <div class="vw">
+  <figure class="browser"><div class="bar"><i></i><i></i><i></i><span id="vurl">sumakallpa</span></div><img id="vimg" src="img/site-home.jpg" alt="" width="1440" height="900"></figure>
+  <figure class="phone"><img id="pimg" src="img/phone-home2.jpg" alt="" width="780" height="1688"></figure>
+ </div>
+ <p id="vtxt" class="lead" style="margin-top:22px"></p>
+</div></section>
+
+<style>
+.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:700px){.sw{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sw div{border-radius:10px;overflow:hidden;background:var(--card)}
+.sw i{display:block;height:84px}
+.sw p{margin:0;padding:8px 12px;font-size:14px}.sw b{display:block;font-size:15px}
+.type{background:#fbfbf8;border-radius:10px;padding:20px 24px;color:#2b221b}
+.type .h{font:600 clamp(32px,4vw,46px)/1.1 "Cormorant Garamond",serif;margin:0}
+.type .i{font:italic 500 21px "Cormorant Garamond",serif;color:#5c4b3c;margin:6px 0 14px}
+.type .b{font:400 15px/1.6 "Plus Jakarta Sans",sans-serif;margin:0}
+.type .k{display:inline-block;margin-top:14px;font:600 12px "Plus Jakarta Sans",sans-serif;letter-spacing:.08em;background:#c5a059;color:#2b221b;padding:10px 20px;border-radius:999px}
+</style>
+<section class="band" id="system"><div class="wrap">
+ <div class="ch">Chapter 3</div>
+ <h2>Design system: forest, gold and fired clay</h2>
+ <div class="two">
+  <div>
+   <p class="lead">The palette comes from the place the pieces come from: the deep green of the forest, the gold of dry palm fibre, the browns of fired earth, on a pale ground that lets the painted clay carry the colour.</p>
+   <p>A classical serif for titles gives the community's words weight; a clean sans keeps prices, labels and buttons easy to read on a phone with a weak signal.</p>
+   <div class="sw">
+    <div><i style="background:#1b4d3e"></i><p><b>Forest</b>#1b4d3e</p></div>
+    <div><i style="background:#c5a059"></i><p><b>Amber gold</b>#c5a059</p></div>
+    <div><i style="background:#8c5333"></i><p><b>Clay</b>#8c5333</p></div>
+    <div><i style="background:#fbfbf8;border-bottom:1px solid var(--line)"></i><p><b>Earth light</b>#fbfbf8</p></div>
+   </div>
+  </div>
+  <div class="type">
+   <p class="h">Catálogo de Saberes</p>
+   <p class="i">Una curaduría de objetos que respiran la selva.</p>
+   <p class="b">Titles in Cormorant Garamond, text and interface in Plus Jakarta Sans. Every piece carries a short line on its meaning, a category and two actions: add to cart, or ask the maker on WhatsApp.</p>
+   <span class="k">EXPLORAR CATÁLOGO</span>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.grid{columns:4 220px;column-gap:12px;margin-top:18px}
+.grid figure{break-inside:avoid;margin:0 0 12px}
+.grid img{display:block;width:100%;height:auto;border-radius:8px}
+</style>
+<section class="band alt" id="pieces"><div class="wrap">
+ <div class="ch">Chapter 4</div>
+ <h2>The pieces</h2>
+ <p class="lead">Jaguars, panthers, turtles, moons, leaves and fish: the painted ceramics the site is built around, photographed on leaves, palm fronds and work tables.</p>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.quote{border-left:4px solid var(--clay);padding:4px 0 4px 18px;margin:18px 0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps div{background:var(--card);border-radius:10px;padding:16px 18px}
+.steps b{display:block;font:700 20px Alegreya,serif;color:var(--deep);margin-bottom:4px}
+</style>
+<section class="band" id="archive"><div class="wrap">
+ <div class="ch">Chapter 5</div>
+ <h2>From storefront to archive</h2>
+ <div class="two">
+  <div>
+   <p class="lead">A shop page shows what an object looks like. It says little about what its figures mean, how it was made, or what relationships between maker, forest and worldview it carries.</p>
+   <p>In AI Elder, my proposal with the Instituto Superior Universitario de Artes Visuales de Quito (IAVQ), this site is the starting point: the existing visual documentation would be extended, with the community, to the meanings of figures, symbols and patterns, to creative processes and to the knowledge systems behind them.</p>
+  </div>
+  <div>
+   <div class="quote">
+    <p>Not everything should be published. Following Glissant's right to opacity, the community decides what is shown, what stays with its custodians and how any use is credited and shared.</p>
+   </div>
+   <p>The design already leaves room for this: each piece has its own field for meaning, written by the community and editable at any time.</p>
+  </div>
+ </div>
+ <div class="steps">
+  <div><b>Storefront</b>Pieces, prices and contact, so families earn directly from their work.</div>
+  <div><b>Documentation</b>Meanings, techniques and makers recorded with the community and IAVQ students.</div>
+  <div><b>AI Elder</b>A model that follows community protocols, credits authorship and knows when not to answer.</div>
+ </div>
+</div></section>
+
+<footer class="band" style="background:var(--deep);color:#dce9e2">
+ <div class="wrap">
+  <h3 style="color:#fff;margin-top:0">Sources</h3>
+  <ul style="padding-left:18px;font-size:15px;margin:0">
+   <li>Bianchi, C. <i>Artesanías y técnicas shuar</i>. Editorial Abya Yala. <a style="color:#f3dc9c" href="https://books.google.co.cr/books?id=Abx2QUSSo5UC">Google Books</a></li>
+   <li>Glissant, É. (1990). <i>Poétique de la Relation</i>. Gallimard.</li>
+   <li>Local Contexts. Traditional Knowledge and Biocultural Labels. <a style="color:#f3dc9c" href="https://localcontexts.org/labels/about-the-labels/">localcontexts.org</a></li>
+   <li>UNESCO (2003). Convention for the Safeguarding of the Intangible Cultural Heritage. <a style="color:#f3dc9c" href="https://ich.unesco.org/en/convention">ich.unesco.org</a></li>
+  </ul>
+  <p style="font-size:14px;margin-top:18px;color:#b9d2c6">Pieces: artisans of the Shuar community. Website layout and design: Ana María López Molina.</p>
+ </div>
+</footer>
+
+<script>
+{
+const H=7564;
+const S=[[0,'Portada','Title over a full-bleed photograph, two calls to action'],[1060,'Nuestra Esencia','Who the community is, beside a large piece'],[1740,'Nuestra Visión','The mission as a quotation, with a photo or video'],[2330,'Valores','Three cards: land, Sumak Kawsay, reciprocity'],[2750,'Colección Permanente','Featured pieces, linked to the catalogue'],[3840,'El Camino de la Tierra','Five steps from clay to fire'],[4370,'Talleres y Sabiduría','Workshops and ancestral knowledge'],[4980,'Compromisos','Natural pigments, handwork, community economy'],[5270,'Galería','Six photographs that open full screen'],[6350,'Cómo encontrarnos','Map, contact details and a message form'],[7080,'Pie de página','Links, social media and credits']];
+const shot=document.getElementById('shot'),ol=document.getElementById('secs');
+ol.innerHTML=S.map((s,i)=>`<li><button type="button" data-i="${i}"><span><b>${s[1]}</b><small>${s[2]}</small></span></button></li>`).join('');
+const btns=[...ol.querySelectorAll('button')];
+const mark=i=>btns.forEach((b,j)=>b.classList.toggle('on',j===i));
+btns.forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;const img=shot.querySelector('img');shot.scrollTo({top:S[i][0]/H*img.clientHeight,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});mark(i)}));
+shot.addEventListener('scroll',()=>{const img=shot.querySelector('img');const y=shot.scrollTop/img.clientHeight*H+60;let k=0;S.forEach((s,i)=>{if(y>=s[0])k=i});mark(k)},{passive:true});
+mark(0);
+
+const V=[['Inicio','site-home.jpg','phone-home2.jpg','The home page opens on the pieces themselves and leads, section by section, from the community to its work.'],['Catálogo','site-catalog.jpg','phone-catalog2.jpg','The catalogue filters by type of piece. Each card carries a category, a line on the piece’s meaning, and two buttons: add to cart or ask the maker on WhatsApp.'],['Nuestra Historia','site-story.jpg','phone-story.jpg','The story view gives the community’s own account: who they are, how the clay is gathered and worked, and a timeline of the project.']];
+const tabs=document.getElementById('tabs');
+tabs.innerHTML=V.map((v,i)=>`<button type="button" role="tab" aria-selected="${i===0}" data-i="${i}">${v[0]}</button>`).join('');
+const show=i=>{const v=V[i];document.getElementById('vimg').src='img/'+v[1];document.getElementById('vimg').alt='Desktop mockup of the '+v[0]+' view';document.getElementById('pimg').src='img/'+v[2];document.getElementById('pimg').alt='Phone mockup of the '+v[0]+' view';document.getElementById('vurl').textContent='sumakallpa · '+v[0];document.getElementById('vtxt').textContent=v[3];tabs.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===i))};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+tabs.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const c=[...tabs.children].findIndex(b=>b.getAttribute('aria-selected')==='true');const n=(c+(e.key==='ArrowRight'?1:2))%3;show(n);tabs.children[n].focus()});
+show(0);
+
+const P=[['mukawa-jaguar','Jaguar bowl'],['tortugas-grupo','Turtles'],['mukawas-hoja','Leaf-shaped bowls'],['mukawa-pantera','Panther bowl'],['lunas','Moon plaques'],['mini-mukawas-fauna','Small bowls with birds and animals'],['platos-geometricos','Geometric plates'],['mukawas-rostros','Face bowls'],['platos-peces','Fish-shaped dishes'],['jaguar-mascara','Jaguar mask'],['corneta-doble','Double-mouthed horn'],['tortugas-fila','Turtles'],['copa-ceremonial','Footed bowl'],['ollas-y-mukawas','Pots and bowls'],['kallanas-negras','Black-finished bowls'],['barro-sin-pintar','Unpainted clay']];
+document.getElementById('grid').innerHTML=P.map(p=>`<figure><img src="img/piece-${p[0]}.jpg" alt="${p[1]}" loading="lazy"><figcaption>${p[1]}</figcaption></figure>`).join('');
+}
+</script>
+<a href="../" aria-label="Back to portfolio home" style="position:fixed;left:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#121212;color:#fff;font:700 15px/1 'Noto Sans',system-ui,sans-serif;text-decoration:none;border:2px solid #c2168a;box-shadow:0 6px 18px rgba(0,0,0,.28)">← Portfolio home</a>
+<script>try{history.scrollRestoration='manual'}catch(e){}if(!location.hash){const t=()=>window.scrollTo({top:0,left:0,behavior:'instant'});t();addEventListener('DOMContentLoaded',t);addEventListener('load',t);addEventListener('pageshow',t)}</script>
+</body>
+</html>
