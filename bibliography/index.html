@@ -60,7 +60,7 @@ a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline
   <div>
    <span class="lab">Library · reading list</span>
    <h1>Bibliography</h1>
-   <p class="sub">The books behind my research: Bergson, Benjamin, Adorno, Deleuze, Foucault and Derrida, and the works cited in AI Elder.</p>
+   <p class="sub">The books behind my research: Bergson, Benjamin, Adorno, Deleuze, Foucault and Derrida, books from my own shelves on computation and on Ecuador, and the works cited in AI Elder.</p>
    <p class="note">Books and key essays by first publication, with posthumous editions marked. Lecture courses are included for Foucault only; collected-works volumes are left out.</p>
   </div>
   <div>
@@ -73,16 +73,16 @@ a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline
 
 <style>
 .mapb{padding-top:8px}
-.fig{position:relative;height:450px;background:var(--blk);border-radius:12px}
+.fig{position:relative;height:520px;background:var(--blk);border-radius:12px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .fig svg text{font-family:"Noto Sans",sans-serif}
-.fig{min-height:0}@media(max-width:640px){.fig{height:560px}}
+.fig{min-height:0}@media(max-width:640px){.fig{height:660px}}
 .cap{font-size:14px;color:var(--mute);margin:10px 0 0}
 </style>
 <section id="map" class="band mapb" aria-label="Time map">
  <div class="wrap">
   <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Time map: each thinker's lifetime as a bar, each book as a mark in the year it first appeared"></svg></div>
-  <p class="cap">Each bar is a life; each mark is a book in its year of first publication. Hollow marks appeared after the author's death. Select a mark to pull the book from the shelf.</p>
+  <p class="cap">Each bar is a life; each mark is a book in its year of first publication. Hollow marks appeared after the author's death; books without a confirmed year stay on the shelves only. Select a mark to pull the book from the shelf.</p>
  </div>
 </section>
 
@@ -163,6 +163,8 @@ const A={
  gd:{n:'Gilles Deleuze',s:'Deleuze',life:[1925,1995],c:'#c2168a',fg:'#fff',about:'Difference, the virtual, the rhizome and the fold; a philosophy that reads Bergson again.'},
  mf:{n:'Michel Foucault',s:'Foucault',life:[1926,1984],c:'#a8d94a',fg:'#1b2600',about:'Discourse, knowledge and power: how societies decide what can be said, by whom, and what counts as true.'},
  jd:{n:'Jacques Derrida',s:'Derrida',life:[1930,2004],c:'#ff7a3d',fg:'#2a0f00',about:'Deconstruction, trace, archive, différance. Recording and representing knowledge are not neutral acts.'},
+ cx:{n:'Computation and complexity',s:'Computation',life:null,c:'#5b8cff',fg:'#fff',about:'From my own shelves: databases, deep learning, complexity and self-reference.'},
+ ec:{n:'Ecuador, the Amazon and heritage',s:'Ecuador',life:null,c:'#2fa36b',fg:'#fff',about:'From my own shelves: Quito\'s history and photography, Shuar and Amazonian ethnography, Afro-Esmeraldan oral tradition and the heritage journals I work with.'},
  ae:{n:'Cited in AI Elder',s:'AI Elder',life:null,c:'#7b4fd0',fg:'#fff',about:'The books cited in the AI Elder research proposal.'}
 };
 // t original title, e English title, y year, w with, k kind (b book, e essay, t translation, c collection), p posthumous, n note
@@ -331,6 +333,31 @@ const B=[
  ['mf',2009,'Le Courage de la vérité','The Courage of Truth',{p:1,n:'Collège de France lectures, 1983–84'}],
  ['mf',2011,'Leçons sur la volonté de savoir','Lectures on the Will to Know',{p:1,n:'Collège de France lectures, 1970–71'}],
 
+ ['cx',1979,'Gödel, Escher, Bach: an Eternal Golden Braid','Gödel, Escher, Bach',{by:'Douglas R. Hofstadter',pub:'Basic Books'}],
+ ['cx',2003,'Database Management Systems','Database Management Systems',{by:'Raghu Ramakrishnan and Johannes Gehrke',pub:'McGraw-Hill',n:'Third edition'}],
+ ['cx',2009,'Complexity: A Guided Tour','Complexity: A Guided Tour',{by:'Melanie Mitchell',pub:'Oxford University Press'}],
+ ['cx',2023,'Understanding Deep Learning','Understanding Deep Learning',{by:'Simon J. D. Prince',pub:'MIT Press'}],
+ ['ec',null,'Historia del Antiguo Hospital San Juan de Dios I','History of the Old San Juan de Dios Hospital, vol. I',{pub:'Biblioteca Básica de Quito, 34'}],
+ ['ec',null,'Historia del Antiguo Hospital San Juan de Dios II','History of the Old San Juan de Dios Hospital, vol. II',{pub:'Biblioteca Básica de Quito, 34'}],
+ ['ec',null,'El oficio de la fotografía en Quito','The Craft of Photography in Quito',{pub:'Documentos, 17'}],
+ ['ec',2014,'Revista del Patrimonio Cultural del Ecuador, n.º 6','Journal of the Cultural Heritage of Ecuador, no. 6',{k:'m',pub:'INPC',n:'Second semester 2014'}],
+ ['ec',null,'El arte del afiche cinematográfico','The Art of the Film Poster',{by:'James Verdesoto Sánchez'}],
+ ['ec',null,'Ojo de viaje: la evidencia velada','Travelling Eye: The Veiled Evidence',{by:'Jaime Zapata'}],
+ ['ec',null,'Quito bizarro','Bizarre Quito',{by:'Juan Fernando Andrade and Juan Rhon',pub:'Dinediciones / Aguilar'}],
+ ['ec',null,'Cochasquí, n.º 1. Revista de pensamiento y cultura','Cochasquí no. 1: Journal of Thought and Culture',{k:'m',pub:'Quito'}],
+ ['ec',null,'Antropología cultural','Cultural Anthropology',{by:'Conrad Phillip Kottak',pub:'McGraw-Hill',n:'Ninth edition, in Spanish'}],
+ ['ec',null,'The Mayas: 3000 Years of Civilization','The Mayas: 3000 Years of Civilization',{n:'English edition'}],
+ ['ec',null,'Artesanías y técnicas shuar','Shuar Crafts and Techniques',{by:'César Bianchi and others'}],
+ ['ec',null,'Diseño y artesanía','Design and Craft',{pub:'CIDAP'}],
+ ['ec',null,'Guía etnográfica de la Alta Amazonía, III','Ethnographic Guide to the Upper Amazon, vol. III',{by:'Fernando Santos and Frederica Barclay (eds.)'}],
+ ['ec',null,'Amazonía: escenarios y conflictos','The Amazon: Scenarios and Conflicts',{pub:'CEDIME, Comisión V Centenario, ILDIS, FLACSO, Abya Yala'}],
+ ['ec',null,'Al otro la\'o de la raya','On the Other Side of the Line',{n:'Proceedings of the Encuentro Internacional de Reflexión y Participación'}],
+ ['ec',null,'Cuentos y décimas afro-esmeraldeñas','Afro-Esmeraldan Tales and Décimas',{by:'Juan García'}],
+ ['ec',null,'Diccionario tsa\'fiki–español','Tsa\'fiki–Spanish Dictionary'],
+ ['ec',2011,'Plantas de Papallacta, Napo, Ecuador','Plants of Papallacta, Napo, Ecuador'],
+ ['ec',null,'Eduardo Solá Franco. Diarios ilustrados','Eduardo Solá Franco: Illustrated Diaries',{by:'Rodolfo Kronfle Chambers (ed.)',n:'Volumes I and III'}],
+ ['ec',null,'Joan Miró','Joan Miró'],
+
  ['ae',1942,'Capitalism, Socialism and Democracy','Capitalism, Socialism and Democracy',{by:'Joseph A. Schumpeter',pub:'Harper & Brothers'}],
  ['ae',1990,'Poétique de la Relation','Poetics of Relation',{by:'Édouard Glissant',pub:'Gallimard'}],
  ['ae',1998,'La modernidad de lo barroco','The Modernity of the Baroque',{by:'Bolívar Echeverría',pub:'Ediciones Era'}],
@@ -338,8 +365,8 @@ const B=[
  ['ae',2001,'Definición de la cultura','Defining Culture',{by:'Bolívar Echeverría',pub:'Ítaca'}],
  ['ae',2001,'Economics and Culture','Economics and Culture',{by:'David Throsby',pub:'Cambridge University Press'}]
 ].map((r,i)=>({id:i,a:r[0],y:r[1],t:r[2],e:r[3],...(r[4]||{})}));
-const ORDER=['be','wb','ad','gd','mf','jd','ae'];
-const KIND={e:'Essay',t:'Translation',c:'Collection'};
+const ORDER=['be','wb','ad','gd','mf','jd','cx','ec','ae'];
+const KIND={e:'Essay',t:'Translation',c:'Collection',m:'Journal'};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 let on=new Set(ORDER),q='',sel=null;
 const keys=document.getElementById('keys'),lib=document.getElementById('lib'),count=document.getElementById('count');
@@ -353,14 +380,14 @@ const shown=()=>B.filter(b=>on.has(b.a)&&(!q||hay(b).includes(q)));
 function h32(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0)/4294967295}
 function spine(b){const a=A[b.a],L=b.t.length,two=L>30,hgt=Math.round(Math.min(330,Math.max(190,(two?L/2:L)*8.6+70)+h32(b.t)*24)),wid=(two?54:36)+(b.k==='c'?8:b.k==='e'?-4:Math.round(h32(b.e)*6));
  const shade=b.p?'filter:saturate(.75) brightness(.92);':'';
- return `<button class="sp${b.k==='e'?' essay':''}${b.p?' post':''}" data-id="${b.id}" aria-pressed="${sel===b.id}" title="${esc(b.t)} (${b.y})" style="height:${hgt}px;width:${wid}px;background-color:${a.c};color:${a.fg};${shade}"><span>${esc(b.es||b.t)}</span><b>${b.y}</b>${b.hl?'<em class="key" aria-label="Key text">★</em>':''}</button>`}
+ return `<button class="sp${b.k==='e'?' essay':''}${b.p?' post':''}" data-id="${b.id}" aria-pressed="${sel===b.id}" title="${esc(b.t)} (${b.y??'n.d.'})" style="height:${hgt}px;width:${wid}px;background-color:${a.c};color:${a.fg};${shade}"><span>${esc(b.es||b.t)}</span><b>${b.y??'n.d.'}</b>${b.hl?'<em class="key" aria-label="Key text">★</em>':''}</button>`}
 function keyts(){const K=B.filter(b=>b.hl);document.getElementById('keyt').innerHTML=K.map(b=>{const a=A[b.a];return `<button class="kt" data-id="${b.id}"><i style="background:${a.c}"></i><div><small>${esc(a.n)} · ${b.y}</small><h3>${esc(b.es||b.t)}</h3><p class="o">${esc(b.t)} · ${esc(b.e)}</p><p>${esc(b.hl)}</p>${b.q?`<p class="aiq"><b>AI Elder</b>${esc(b.q)}</p>`:''}</div></button>`}).join('')}
 document.getElementById('keyt').addEventListener('click',ev=>{const k=ev.target.closest('.kt');if(k)pick(+k.dataset.id)});
 function render(){
  [...keys.children].forEach(b=>b.setAttribute('aria-pressed',on.has(b.dataset.k)));
  const S=shown();
  count.textContent=`${S.length} of ${B.length} titles`;
- lib.innerHTML=ORDER.filter(k=>on.has(k)).map(k=>{const a=A[k],L=S.filter(b=>b.a===k).sort((x,y)=>x.y-y.y||x.t.localeCompare(y.t));
+ lib.innerHTML=ORDER.filter(k=>on.has(k)).map(k=>{const a=A[k],L=S.filter(b=>b.a===k).sort((x,y)=>(x.y??9999)-(y.y??9999)||x.t.localeCompare(y.t));
   return `<div class="shelf"><h3><i style="display:inline-block;width:16px;height:16px;border-radius:3px;background:${a.c}"></i>${esc(a.n)}<small>${a.life?a.life.join('–')+' · ':''}${B.filter(b=>b.a===k).length} titles</small></h3><p class="about">${esc(a.about)}</p>${L.length?`<div class="row">${L.map(spine).join('')}</div>`:'<p class="empty">No titles match.</p>'}</div>`}).join('');
  draw();
 }
@@ -370,7 +397,7 @@ document.getElementById('x').addEventListener('click',()=>{sel=null;card.hidden=
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!card.hidden){sel=null;card.hidden=true;render()}});
 function pick(id){sel=id;const b=B[id],a=A[b.a];
  card.style.setProperty('--c',a.c);
- const rows=[['Year',b.y+(b.p?' · posthumous':'')],b.by?['Author',b.by]:null,b.w?['With',b.w]:null,b.pub?['Publisher',b.pub]:null,b.es?['In Spanish',b.es]:null,b.k?['Form',KIND[b.k]]:null,b.n?['Note',b.n]:null].filter(Boolean);
+ const rows=[['Year',b.y==null?'n.d. (to confirm)':b.y+(b.p?' · posthumous':'')],b.by?['Author',b.by]:null,b.w?['With',b.w]:null,b.pub?['Publisher',b.pub]:null,b.es?['In Spanish',b.es]:null,b.k?['Form',KIND[b.k]]:null,b.n?['Note',b.n]:null].filter(Boolean);
  cin.innerHTML=`<div class="who">${esc(b.by?a.n:a.n)}</div><h4>${esc(b.t)}</h4>${b.e!==b.t?`<p class="en">${esc(b.e)}</p>`:'<p class="en"></p>'}<dl>${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>${b.hl?`<p class="hl">${esc(b.hl)}</p>`:''}${b.q?`<p class="aiq"><b>AI Elder</b>${esc(b.q)}</p>`:''}`;
  card.hidden=false;render();
  const el=lib.querySelector(`.sp[data-id="${id}"]`);if(el)el.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
@@ -388,13 +415,13 @@ function draw(){
   if(narrow)h+=`<text x="${x0}" y="${cy-21}" fill="#fff" font-size="13" font-weight="700">${esc(a.n)}${a.life?' · '+a.life.join('–'):''}</text>`;
   else h+=`<text x="${x0-12}" y="${cy-2}" text-anchor="end" fill="#fff" font-size="14" font-weight="700">${esc(a.s)}</text>`+(a.life?`<text x="${x0-12}" y="${cy+15}" text-anchor="end" fill="#a9a9b3" font-size="13">${a.life.join('–')}</text>`:'');
   if(a.life)h+=`<rect x="${X(a.life[0])}" y="${cy-5}" width="${X(a.life[1])-X(a.life[0])}" height="10" rx="5" fill="${a.c}" opacity=".35"/>`;
-  else h+=`<line x1="${X(1940)}" y1="${cy}" x2="${X(2003)}" y2="${cy}" stroke="${a.c}" stroke-width="2" stroke-dasharray="3 5" opacity=".6"/>`;
+  else{const ys=B.filter(b=>b.a===k&&b.y!=null).map(b=>b.y);if(ys.length)h+=`<line x1="${X(Math.min(...ys)-2)}" y1="${cy}" x2="${X(Math.max(...ys)+2)}" y2="${cy}" stroke="${a.c}" stroke-width="2" stroke-dasharray="3 5" opacity=".6"/>`;}
   const same={};
-  B.filter(b=>b.a===k).forEach(b=>{const n=same[b.y]=(same[b.y]||0)+1;const d=narrow?7:11,off=[0,-d,d,-2*d,2*d][n-1]||0;const yy=cy+off;
+  B.filter(b=>b.a===k&&b.y!=null).forEach(b=>{const n=same[b.y]=(same[b.y]||0)+1;const d=narrow?7:11,off=[0,-d,d,-2*d,2*d][n-1]||0;const yy=cy+off;
    const vis=S.has(b.id),r=sel===b.id?9:(narrow?5:6);
    h+=`<circle data-id="${b.id}" cx="${X(b.y)}" cy="${yy}" r="${r}" fill="${b.p?'#121212':a.c}" stroke="${sel===b.id?'#ff5cc4':a.c}" stroke-width="${sel===b.id?3:2}" opacity="${vis?1:.18}" style="cursor:pointer"><title>${esc(b.t)} (${b.y})</title></circle>`});
  });
- if(sel!=null&&on.has(B[sel].a)){const b=B[sel],i=lanes.indexOf(b.a),cy=top+lh*i+lh/2,x=X(b.y),lab=`${b.e} · ${b.y}`,right=x<W*.6;
+ if(sel!=null&&on.has(B[sel].a)&&B[sel].y!=null){const b=B[sel],i=lanes.indexOf(b.a),cy=top+lh*i+lh/2,x=X(b.y),lab=`${b.e} · ${b.y}`,right=x<W*.6;
   if(narrow)h+=`<text x="${W-14}" y="${cy+24}" text-anchor="end" fill="#fff" font-size="13" font-weight="700" style="paint-order:stroke;stroke:#121212;stroke-width:5px">${esc(lab.length>40?lab.slice(0,38)+'…':lab)}</text>`;else h+=`<text x="${right?x+14:x-14}" y="${cy-14}" text-anchor="${right?'start':'end'}" fill="#fff" font-size="14" font-weight="700" style="paint-order:stroke;stroke:#121212;stroke-width:5px">${esc(lab.length>48?lab.slice(0,46)+'…':lab)}</text>`}
  svg.innerHTML=h;
 }
