@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bibliography · Ana María López Molina</title>
-<meta name="description" content="The library behind Ana María López Molina's research: the books of Henri Bergson, Walter Benjamin, Theodor W. Adorno and Gilles Deleuze, and the works cited in AI Elder.">
+<meta name="description" content="The library behind Ana María López Molina's research: the books of Henri Bergson, Walter Benjamin, Theodor W. Adorno, Gilles Deleuze and Jacques Derrida, and the works cited in AI Elder.">
 <link rel="canonical" href="https://anamarialopez.com/bibliography/">
 <meta name="author" content="Ana María López Molina">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,7 +60,7 @@ a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline
   <div>
    <span class="lab">Library · reading list</span>
    <h1>Bibliography</h1>
-   <p class="sub">The books behind my research: Bergson, Benjamin, Adorno and Deleuze, and the works cited in AI Elder.</p>
+   <p class="sub">The books behind my research: Bergson, Benjamin, Adorno, Deleuze and Derrida, and the works cited in AI Elder.</p>
    <p class="note">Books and key essays by first publication, with posthumous editions marked. Lecture courses and collected-works volumes are left out.</p>
   </div>
   <div>
@@ -73,10 +73,10 @@ a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline
 
 <style>
 .mapb{padding-top:8px}
-.fig{position:relative;height:360px;background:var(--blk);border-radius:12px}
+.fig{position:relative;height:410px;background:var(--blk);border-radius:12px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .fig svg text{font-family:"Noto Sans",sans-serif}
-.fig{min-height:0}@media(max-width:640px){.fig{height:420px}}
+.fig{min-height:0}@media(max-width:640px){.fig{height:500px}}
 .cap{font-size:14px;color:var(--mute);margin:10px 0 0}
 </style>
 <section id="map" class="band mapb" aria-label="Time map">
@@ -140,6 +140,7 @@ const A={
  wb:{n:'Walter Benjamin',s:'Benjamin',life:[1892,1940],c:'#ffd23f',fg:'#2a2100',about:'History read through its fragments: the city, the collection, the technical image, the storyteller.'},
  ad:{n:'Theodor W. Adorno',s:'Adorno',life:[1903,1969],c:'#e9e9ee',fg:'#141414',about:'Critical theory of culture, music and the culture industry; thinking that refuses to close the circle.'},
  gd:{n:'Gilles Deleuze',s:'Deleuze',life:[1925,1995],c:'#c2168a',fg:'#fff',about:'Difference, the virtual, the rhizome and the fold; a philosophy that reads Bergson again.'},
+ jd:{n:'Jacques Derrida',s:'Derrida',life:[1930,2004],c:'#ff7a3d',fg:'#2a0f00',about:'Deconstruction, trace, archive, différance. Recording and representing knowledge are not neutral acts.'},
  ae:{n:'Cited in AI Elder',s:'AI Elder',life:null,c:'#7b4fd0',fg:'#fff',about:'The books cited in the AI Elder research proposal.'}
 };
 // t original title, e English title, y year, w with, k kind (b book, e essay, t translation, c collection), p posthumous, n note
@@ -231,6 +232,46 @@ const B=[
  ['gd',2003,'Deux régimes de fous. Textes et entretiens 1975–1995','Two Regimes of Madness',{p:1,k:'c'}],
  ['gd',2015,'Lettres et autres textes','Letters and Other Texts',{p:1,k:'c'}],
 
+ ['jd',1962,'Introduction à « L\'Origine de la géométrie » de Husserl','Edmund Husserl\'s Origin of Geometry: An Introduction'],
+ ['jd',1967,'La Voix et le phénomène','Voice and Phenomenon'],
+ ['jd',1967,'De la grammatologie','Of Grammatology'],
+ ['jd',1967,'L\'Écriture et la différence','Writing and Difference'],
+ ['jd',1968,'La différance','Différance',{k:'e',n:'Lecture, collected in Marges de la philosophie'}],
+ ['jd',1972,'La Dissémination','Dissemination'],
+ ['jd',1972,'Marges de la philosophie','Margins of Philosophy'],
+ ['jd',1972,'Positions','Positions',{n:'Interviews'}],
+ ['jd',1974,'Glas','Glas'],
+ ['jd',1978,'Éperons. Les styles de Nietzsche','Spurs: Nietzsche\'s Styles'],
+ ['jd',1978,'La Vérité en peinture','The Truth in Painting'],
+ ['jd',1980,'La Carte postale','The Post Card'],
+ ['jd',1984,'Otobiographies','Otobiographies'],
+ ['jd',1986,'Mémoires pour Paul de Man','Memoires for Paul de Man'],
+ ['jd',1986,'Schibboleth. Pour Paul Celan','Shibboleth: For Paul Celan'],
+ ['jd',1986,'Parages','Parages'],
+ ['jd',1987,'Psyché. Inventions de l\'autre','Psyche: Inventions of the Other'],
+ ['jd',1987,'De l\'esprit. Heidegger et la question','Of Spirit: Heidegger and the Question'],
+ ['jd',1987,'Ulysse gramophone','Ulysses Gramophone'],
+ ['jd',1988,'Limited Inc','Limited Inc',{n:'First published in English'}],
+ ['jd',1990,'Mémoires d\'aveugle','Memoirs of the Blind'],
+ ['jd',1990,'Du droit à la philosophie','Who\'s Afraid of Philosophy? / Eyes of the University'],
+ ['jd',1991,'L\'Autre Cap','The Other Heading'],
+ ['jd',1991,'Donner le temps','Given Time'],
+ ['jd',1991,'Circonfession','Circumfession',{w:'Geoffrey Bennington'}],
+ ['jd',1993,'Spectres de Marx','Specters of Marx'],
+ ['jd',1993,'Khôra','Khora'],
+ ['jd',1993,'Sauf le nom','Sauf le nom'],
+ ['jd',1994,'Force de loi','Force of Law'],
+ ['jd',1994,'Politiques de l\'amitié','Politics of Friendship'],
+ ['jd',1995,'Mal d\'archive','Archive Fever'],
+ ['jd',1996,'Le Monolinguisme de l\'autre','Monolingualism of the Other'],
+ ['jd',1996,'Échographies de la télévision','Echographies of Television',{w:'Bernard Stiegler'}],
+ ['jd',1997,'De l\'hospitalité','Of Hospitality',{w:'Anne Dufourmantelle'}],
+ ['jd',1997,'Adieu à Emmanuel Lévinas','Adieu to Emmanuel Levinas'],
+ ['jd',1999,'Donner la mort','The Gift of Death',{n:'First published as an essay, 1992'}],
+ ['jd',2001,'De quoi demain…','For What Tomorrow…',{w:'Élisabeth Roudinesco'}],
+ ['jd',2003,'Voyous','Rogues'],
+ ['jd',2006,'L\'animal que donc je suis','The Animal That Therefore I Am',{p:1}],
+
  ['ae',1942,'Capitalism, Socialism and Democracy','Capitalism, Socialism and Democracy',{by:'Joseph A. Schumpeter',pub:'Harper & Brothers'}],
  ['ae',1990,'Poétique de la Relation','Poetics of Relation',{by:'Édouard Glissant',pub:'Gallimard'}],
  ['ae',1998,'La modernidad de lo barroco','The Modernity of the Baroque',{by:'Bolívar Echeverría',pub:'Ediciones Era'}],
@@ -238,7 +279,7 @@ const B=[
  ['ae',2001,'Definición de la cultura','Defining Culture',{by:'Bolívar Echeverría',pub:'Ítaca'}],
  ['ae',2001,'Economics and Culture','Economics and Culture',{by:'David Throsby',pub:'Cambridge University Press'}]
 ].map((r,i)=>({id:i,a:r[0],y:r[1],t:r[2],e:r[3],...(r[4]||{})}));
-const ORDER=['be','wb','ad','gd','ae'];
+const ORDER=['be','wb','ad','gd','jd','ae'];
 const KIND={e:'Essay',t:'Translation',c:'Collection'};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 let on=new Set(ORDER),q='',sel=null;
