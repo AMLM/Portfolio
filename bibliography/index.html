@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bibliography · Ana María López Molina</title>
+<meta name="description" content="The library behind Ana María López Molina's research: the books of Henri Bergson, Walter Benjamin, Theodor W. Adorno and Gilles Deleuze, and the works cited in AI Elder.">
+<link rel="canonical" href="https://anamarialopez.com/bibliography/">
+<meta name="author" content="Ana María López Molina">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Noto+Serif:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a reading list kept by a researcher: exact, generous, easy to scan
+   IDEA: her own library wall: one shelf per thinker, every book a spine you can pull out
+   PICTURE: a time map of the four lives and their books, then the shelves themselves
+   COLOUR and TYPE: the portfolio's black bars, white sheet, magenta rules; one ink per author; Noto Sans 800 + Noto Serif for titles
+   LAYOUT: black masthead, title with filters, time map full width, shelves, a pull-out card for the chosen book */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e10);--panel:light-dark(#f5f4f6,#18181b);--ink:light-dark(#141414,#efeff2);--mute:light-dark(#4f4f57,#a9a9b3);--line:light-dark(#dcdce0,#2c2c32);--blk:#121212;--mag:light-dark(#b5127f,#ff5cc4);--magS:#c2168a;--cyan:#7fd6f2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Noto Sans","DejaVu Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.6vw,40px)}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--mag);outline-offset:3px}
+.band{padding:clamp(32px,4.5vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lab{display:block;font-size:13.5px;font-weight:700;color:var(--mag);margin:0 0 8px}
+.ch{display:flex;align-items:baseline;gap:16px;margin-bottom:22px;padding-bottom:12px;border-bottom:4px solid var(--magS)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.mast{position:sticky;top:0;z-index:5;background:var(--blk);color:#fff;border-bottom:4px solid var(--magS)}
+.mast .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:12px max(5vw,16px)}
+.mast b a{font-size:26px;font-weight:800;text-decoration:none;color:#fff}
+.mast small{font-size:13px;font-weight:700;margin-right:auto}
+.mast .wrap>a{color:#cfcfd6;text-decoration:none;font-size:15px;padding:8px 0}.mast .wrap>a:hover{color:#fff}
+@media(max-width:560px){.mast small{display:none}.mast b{margin-right:auto}}
+</style>
+<div class="mast"><div class="wrap"><b><a href="../">AMLM</a></b><small>Bibliography</small><a href="#map">Time map</a><a href="#shelves">Shelves</a><a href="../ai-elder/">AI Elder</a><a href="../">Portfolio</a></div></div>
+
+<style>
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px clamp(24px,4vw,56px);align-items:end}
+.top h1{font-size:clamp(40px,5.4vw,66px)}
+.top .sub{font-size:clamp(18px,1.9vw,21px);font-weight:700;margin:14px 0 0;line-height:1.35}
+.top p.note{color:var(--mute);margin:12px 0 0;max-width:60ch;font-size:15.5px}
+.keys{display:flex;flex-wrap:wrap;gap:8px}
+.keys button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px "Noto Sans",sans-serif;cursor:pointer}
+.keys button i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.keys button[aria-pressed=true]{background:var(--blk);color:#fff;border-color:var(--blk)}
+.find{display:flex;gap:8px;margin-top:10px}
+.find input{flex:1;min-height:44px;font:16px "Noto Sans",sans-serif;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.count{font-size:14px;color:var(--mute);margin:8px 0 0}
+@media(max-width:860px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band top" style="padding-bottom:20px">
+ <div class="wrap">
+  <div>
+   <span class="lab">Library · reading list</span>
+   <h1>Bibliography</h1>
+   <p class="sub">The books behind my research: Bergson, Benjamin, Adorno and Deleuze, and the works cited in AI Elder.</p>
+   <p class="note">Books and key essays by first publication, with posthumous editions marked. Lecture courses and collected-works volumes are left out.</p>
+  </div>
+  <div>
+   <div class="keys" id="keys" role="group" aria-label="Show authors"></div>
+   <div class="find"><input id="q" type="search" placeholder="Search a title, a year, a co-author" aria-label="Search the bibliography"></div>
+   <p class="count" id="count"></p>
+  </div>
+ </div>
+</header>
+
+<style>
+.mapb{padding-top:8px}
+.fig{position:relative;height:360px;background:var(--blk);border-radius:12px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font-family:"Noto Sans",sans-serif}
+.fig{min-height:0}@media(max-width:640px){.fig{height:420px}}
+.cap{font-size:14px;color:var(--mute);margin:10px 0 0}
+</style>
+<section id="map" class="band mapb" aria-label="Time map">
+ <div class="wrap">
+  <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Time map: each thinker's lifetime as a bar, each book as a mark in the year it first appeared"></svg></div>
+  <p class="cap">Each bar is a life; each mark is a book in its year of first publication. Hollow marks appeared after the author's death. Select a mark to pull the book from the shelf.</p>
+ </div>
+</section>
+
+<style>
+.shelf{margin:0 0 34px}
+.shelf h3{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:22px;margin:0 0 4px}
+.shelf h3 small{font-size:14px;font-weight:500;color:var(--mute)}
+.shelf .about{color:var(--mute);font-size:15px;margin:0 0 10px;max-width:80ch}
+.row{display:flex;align-items:flex-end;gap:4px;overflow-x:auto;padding:14px 10px 0;background:var(--panel);border-bottom:14px solid var(--blk);border-radius:8px 8px 0 0;scroll-snap-type:x proximity}
+.sp{flex:none;position:relative;display:flex;align-items:center;justify-content:center;border:0;border-radius:3px 3px 0 0;cursor:pointer;padding:10px 0;scroll-snap-align:start;transition:transform .18s;box-shadow:inset -4px 0 0 rgba(0,0,0,.18),inset 3px 0 0 rgba(255,255,255,.14)}
+.sp:hover,.sp:focus-visible{transform:translateY(-8px)}
+.sp[aria-pressed=true]{transform:translateY(-16px);outline:3px solid var(--mag);outline-offset:2px}
+.sp span{writing-mode:vertical-rl;transform:rotate(180deg);font:600 13px/1.2 "Noto Serif",Georgia,serif;height:calc(100% - 34px);overflow:hidden;white-space:normal;text-align:center;margin-bottom:16px}
+.sp b{position:absolute;bottom:6px;left:0;right:0;text-align:center;font:700 10.5px "Noto Sans",sans-serif;opacity:.85}
+.sp.essay{box-shadow:inset -2px 0 0 rgba(0,0,0,.2)}
+.sp.post{background-image:repeating-linear-gradient(0deg,transparent 0 10px,rgba(0,0,0,.08) 10px 11px)}
+.empty{color:var(--mute);font-size:15px;padding:12px 0}
+</style>
+<section id="shelves" class="band" style="padding-top:20px">
+ <div class="wrap">
+  <div class="ch"><h2>Shelves</h2></div>
+  <div id="lib"></div>
+ </div>
+</section>
+
+<style>
+.card{position:fixed;right:max(16px,2vw);bottom:16px;z-index:8;width:min(400px,calc(100vw - 32px));background:var(--blk);color:#fff;border-radius:14px;padding:18px 20px 16px;box-shadow:0 18px 40px rgba(0,0,0,.35);border-top:6px solid var(--c,var(--magS))}
+.card[hidden]{display:none}
+.card .who{font-size:13.5px;font-weight:700;color:var(--cyan)}
+.card h4{font:600 21px/1.2 "Noto Serif",Georgia,serif;margin:6px 0 2px}
+.card .en{font-size:15.5px;color:#d6d6dc;margin:0 0 10px}
+.card dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:0;font-size:14.5px}
+.card dt{color:#9a9aa5;font-weight:700}.card dd{margin:0}
+.card .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:transparent;color:#fff;font-size:24px;cursor:pointer;border-radius:8px}
+</style>
+<aside class="card" id="card" hidden aria-live="polite"><button class="x" id="x" aria-label="Close">×</button><div id="cardIn"></div></aside>
+
+<style>
+footer{background:var(--blk);color:#e8e8ec;border-top:4px solid var(--magS)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+footer p{margin:0;color:#cfcfd6;font-size:14.5px;max-width:70ch}
+footer a.home{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#fff;color:#121212;font-weight:700;text-decoration:none}
+</style>
+<footer class="band">
+ <div class="wrap">
+  <p>Years are of first publication in the original language; English titles are the usual translations. Compiled by Ana María López Molina.</p>
+  <a class="home" href="../">← Back to portfolio</a>
+ </div>
+</footer>
+
+<script>
+{
+const A={
+ be:{n:'Henri Bergson',s:'Bergson',life:[1859,1941],c:'#7fd6f2',fg:'#0d2a33',about:'Duration, memory and creative evolution: time as something lived, not measured.'},
+ wb:{n:'Walter Benjamin',s:'Benjamin',life:[1892,1940],c:'#ffd23f',fg:'#2a2100',about:'History read through its fragments: the city, the collection, the technical image, the storyteller.'},
+ ad:{n:'Theodor W. Adorno',s:'Adorno',life:[1903,1969],c:'#e9e9ee',fg:'#141414',about:'Critical theory of culture, music and the culture industry; thinking that refuses to close the circle.'},
+ gd:{n:'Gilles Deleuze',s:'Deleuze',life:[1925,1995],c:'#c2168a',fg:'#fff',about:'Difference, the virtual, the rhizome and the fold; a philosophy that reads Bergson again.'},
+ ae:{n:'Cited in AI Elder',s:'AI Elder',life:null,c:'#7b4fd0',fg:'#fff',about:'The books cited in the AI Elder research proposal.'}
+};
+// t original title, e English title, y year, w with, k kind (b book, e essay, t translation, c collection), p posthumous, n note
+const B=[
+ ['be',1889,'Essai sur les données immédiates de la conscience','Time and Free Will'],
+ ['be',1889,'Quid Aristoteles de loco senserit','Aristotle\'s Concept of Place',{n:'Latin doctoral thesis',k:'e'}],
+ ['be',1896,'Matière et mémoire','Matter and Memory'],
+ ['be',1900,'Le Rire','Laughter'],
+ ['be',1903,'Introduction à la métaphysique','An Introduction to Metaphysics',{k:'e'}],
+ ['be',1907,'L\'Évolution créatrice','Creative Evolution'],
+ ['be',1919,'L\'Énergie spirituelle','Mind-Energy'],
+ ['be',1922,'Durée et simultanéité','Duration and Simultaneity'],
+ ['be',1932,'Les Deux Sources de la morale et de la religion','The Two Sources of Morality and Religion'],
+ ['be',1934,'La Pensée et le mouvant','The Creative Mind'],
+
+ ['wb',1920,'Der Begriff der Kunstkritik in der deutschen Romantik','The Concept of Criticism in German Romanticism',{n:'Doctoral dissertation'}],
+ ['wb',1921,'Zur Kritik der Gewalt','Critique of Violence',{k:'e'}],
+ ['wb',1923,'Charles Baudelaire, Tableaux parisiens','Baudelaire\'s Tableaux parisiens',{k:'t',n:'Translation, with the preface "The Task of the Translator"'}],
+ ['wb',1925,'Goethes Wahlverwandtschaften','Goethe\'s Elective Affinities',{k:'e',n:'Essay, 1924–25'}],
+ ['wb',1928,'Ursprung des deutschen Trauerspiels','The Origin of German Tragic Drama'],
+ ['wb',1928,'Einbahnstraße','One-Way Street'],
+ ['wb',1936,'Das Kunstwerk im Zeitalter seiner technischen Reproduzierbarkeit','The Work of Art in the Age of Mechanical Reproduction',{k:'e',n:'First printed in French, 1936'}],
+ ['wb',1936,'Der Erzähler','The Storyteller',{k:'e'}],
+ ['wb',1936,'Deutsche Menschen','German Men and Women',{n:'Published under the name Detlef Holz'}],
+ ['wb',1942,'Über den Begriff der Geschichte','On the Concept of History',{k:'e',p:1,n:'Written 1940'}],
+ ['wb',1950,'Berliner Kindheit um neunzehnhundert','Berlin Childhood around 1900',{p:1,n:'Written 1932–38'}],
+ ['wb',1968,'Illuminations','Illuminations',{k:'c',p:1,n:'Essays, edited by Hannah Arendt'}],
+ ['wb',1969,'Charles Baudelaire. Ein Lyriker im Zeitalter des Hochkapitalismus','Charles Baudelaire: A Lyric Poet in the Era of High Capitalism',{p:1}],
+ ['wb',1970,'Berliner Chronik','A Berlin Chronicle',{p:1,n:'Written 1932'}],
+ ['wb',1980,'Moskauer Tagebuch','Moscow Diary',{p:1,n:'Written 1926–27'}],
+ ['wb',1982,'Das Passagen-Werk','The Arcades Project',{p:1,n:'Unfinished, 1927–40'}],
+
+ ['ad',1933,'Kierkegaard. Konstruktion des Ästhetischen','Kierkegaard: Construction of the Aesthetic'],
+ ['ad',1947,'Dialektik der Aufklärung','Dialectic of Enlightenment',{w:'Max Horkheimer'}],
+ ['ad',1947,'Composing for the Films','Composing for the Films',{w:'Hanns Eisler'}],
+ ['ad',1949,'Philosophie der neuen Musik','Philosophy of New Music'],
+ ['ad',1950,'The Authoritarian Personality','The Authoritarian Personality',{w:'Else Frenkel-Brunswik, Daniel Levinson, Nevitt Sanford'}],
+ ['ad',1951,'Minima Moralia','Minima Moralia: Reflections from Damaged Life'],
+ ['ad',1952,'Versuch über Wagner','In Search of Wagner'],
+ ['ad',1955,'Prismen','Prisms'],
+ ['ad',1956,'Zur Metakritik der Erkenntnistheorie','Against Epistemology'],
+ ['ad',1956,'Dissonanzen','Dissonances'],
+ ['ad',1958,'Noten zur Literatur','Notes to Literature',{n:'Four volumes, 1958–74'}],
+ ['ad',1959,'Klangfiguren','Sound Figures'],
+ ['ad',1960,'Mahler. Eine musikalische Physiognomik','Mahler: A Musical Physiognomy'],
+ ['ad',1962,'Einleitung in die Musiksoziologie','Introduction to the Sociology of Music'],
+ ['ad',1963,'Drei Studien zu Hegel','Hegel: Three Studies'],
+ ['ad',1963,'Eingriffe','Interventions'],
+ ['ad',1963,'Quasi una fantasia','Quasi una Fantasia'],
+ ['ad',1963,'Der getreue Korrepetitor','The Faithful Répétiteur'],
+ ['ad',1964,'Jargon der Eigentlichkeit','The Jargon of Authenticity'],
+ ['ad',1964,'Moments musicaux','Moments musicaux'],
+ ['ad',1966,'Negative Dialektik','Negative Dialectics'],
+ ['ad',1967,'Ohne Leitbild','Without Model'],
+ ['ad',1968,'Berg. Der Meister des kleinsten Übergangs','Alban Berg: Master of the Smallest Link'],
+ ['ad',1969,'Stichworte','Catchwords'],
+ ['ad',1969,'Der Positivismusstreit in der deutschen Soziologie','The Positivist Dispute in German Sociology',{w:'Karl Popper, Jürgen Habermas and others'}],
+ ['ad',1970,'Ästhetische Theorie','Aesthetic Theory',{p:1}],
+ ['ad',1993,'Beethoven. Philosophie der Musik','Beethoven: The Philosophy of Music',{p:1,n:'Fragments and texts'}],
+ ['ad',1994,'Briefwechsel 1928–1940','The Complete Correspondence 1928–1940',{w:'Walter Benjamin',p:1,k:'c'}],
+
+ ['gd',1953,'Empirisme et subjectivité','Empiricism and Subjectivity'],
+ ['gd',1962,'Nietzsche et la philosophie','Nietzsche and Philosophy'],
+ ['gd',1963,'La Philosophie critique de Kant','Kant\'s Critical Philosophy'],
+ ['gd',1964,'Proust et les signes','Proust and Signs'],
+ ['gd',1966,'Le Bergsonisme','Bergsonism'],
+ ['gd',1967,'Présentation de Sacher-Masoch','Coldness and Cruelty'],
+ ['gd',1968,'Différence et répétition','Difference and Repetition'],
+ ['gd',1968,'Spinoza et le problème de l\'expression','Expressionism in Philosophy: Spinoza'],
+ ['gd',1969,'Logique du sens','The Logic of Sense'],
+ ['gd',1972,'L\'Anti-Œdipe','Anti-Oedipus',{w:'Félix Guattari'}],
+ ['gd',1975,'Kafka. Pour une littérature mineure','Kafka: Toward a Minor Literature',{w:'Félix Guattari'}],
+ ['gd',1976,'Rhizome','Rhizome',{w:'Félix Guattari',k:'e'}],
+ ['gd',1977,'Dialogues','Dialogues',{w:'Claire Parnet'}],
+ ['gd',1979,'Superpositions','Superpositions',{w:'Carmelo Bene'}],
+ ['gd',1980,'Mille plateaux','A Thousand Plateaus',{w:'Félix Guattari'}],
+ ['gd',1981,'Spinoza. Philosophie pratique','Spinoza: Practical Philosophy'],
+ ['gd',1981,'Francis Bacon. Logique de la sensation','Francis Bacon: The Logic of Sensation'],
+ ['gd',1983,'Cinéma 1. L\'image-mouvement','Cinema 1: The Movement-Image'],
+ ['gd',1985,'Cinéma 2. L\'image-temps','Cinema 2: The Time-Image'],
+ ['gd',1986,'Foucault','Foucault'],
+ ['gd',1988,'Le Pli. Leibniz et le baroque','The Fold: Leibniz and the Baroque'],
+ ['gd',1988,'Périclès et Verdi','Pericles and Verdi',{k:'e'}],
+ ['gd',1990,'Pourparlers','Negotiations'],
+ ['gd',1991,'Qu\'est-ce que la philosophie ?','What Is Philosophy?',{w:'Félix Guattari'}],
+ ['gd',1992,'L\'Épuisé','The Exhausted',{k:'e',n:'Published with Samuel Beckett\'s Quad'}],
+ ['gd',1993,'Critique et clinique','Essays Critical and Clinical'],
+ ['gd',2002,'L\'Île déserte. Textes et entretiens 1953–1974','Desert Islands and Other Texts',{p:1,k:'c'}],
+ ['gd',2003,'Deux régimes de fous. Textes et entretiens 1975–1995','Two Regimes of Madness',{p:1,k:'c'}],
+ ['gd',2015,'Lettres et autres textes','Letters and Other Texts',{p:1,k:'c'}],
+
+ ['ae',1942,'Capitalism, Socialism and Democracy','Capitalism, Socialism and Democracy',{by:'Joseph A. Schumpeter',pub:'Harper & Brothers'}],
+ ['ae',1990,'Poétique de la Relation','Poetics of Relation',{by:'Édouard Glissant',pub:'Gallimard'}],
+ ['ae',1998,'La modernidad de lo barroco','The Modernity of the Baroque',{by:'Bolívar Echeverría',pub:'Ediciones Era'}],
+ ['ae',1999,'Development as Freedom','Development as Freedom',{by:'Amartya Sen',pub:'Alfred A. Knopf'}],
+ ['ae',2001,'Definición de la cultura','Defining Culture',{by:'Bolívar Echeverría',pub:'Ítaca'}],
+ ['ae',2001,'Economics and Culture','Economics and Culture',{by:'David Throsby',pub:'Cambridge University Press'}]
+].map((r,i)=>({id:i,a:r[0],y:r[1],t:r[2],e:r[3],...(r[4]||{})}));
+const ORDER=['be','wb','ad','gd','ae'];
+const KIND={e:'Essay',t:'Translation',c:'Collection'};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+let on=new Set(ORDER),q='',sel=null;
+const keys=document.getElementById('keys'),lib=document.getElementById('lib'),count=document.getElementById('count');
+keys.innerHTML=ORDER.map(k=>`<button data-k="${k}" aria-pressed="true"><i style="background:${A[k].c}"></i>${esc(A[k].s)}</button>`).join('');
+keys.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const k=b.dataset.k;
+ if(on.size===ORDER.length){on=new Set([k])}else if(on.has(k)){on.delete(k);if(!on.size)on=new Set(ORDER)}else on.add(k);
+ render()});
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
+const hay=b=>[b.t,b.e,b.y,b.w||'',b.by||'',b.n||'',A[b.a].n].join(' ').toLowerCase();
+const shown=()=>B.filter(b=>on.has(b.a)&&(!q||hay(b).includes(q)));
+function h32(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0)/4294967295}
+function spine(b){const a=A[b.a],L=b.t.length,two=L>30,hgt=Math.round(Math.min(330,Math.max(190,(two?L/2:L)*8.6+70)+h32(b.t)*24)),wid=(two?54:36)+(b.k==='c'?8:b.k==='e'?-4:Math.round(h32(b.e)*6));
+ const shade=b.p?'filter:saturate(.75) brightness(.92);':'';
+ return `<button class="sp${b.k==='e'?' essay':''}${b.p?' post':''}" data-id="${b.id}" aria-pressed="${sel===b.id}" title="${esc(b.t)} (${b.y})" style="height:${hgt}px;width:${wid}px;background-color:${a.c};color:${a.fg};${shade}"><span>${esc(b.t)}</span><b>${b.y}</b></button>`}
+function render(){
+ [...keys.children].forEach(b=>b.setAttribute('aria-pressed',on.has(b.dataset.k)));
+ const S=shown();
+ count.textContent=`${S.length} of ${B.length} titles`;
+ lib.innerHTML=ORDER.filter(k=>on.has(k)).map(k=>{const a=A[k],L=S.filter(b=>b.a===k).sort((x,y)=>x.y-y.y||x.t.localeCompare(y.t));
+  return `<div class="shelf"><h3><i style="display:inline-block;width:16px;height:16px;border-radius:3px;background:${a.c}"></i>${esc(a.n)}<small>${a.life?a.life.join('–')+' · ':''}${B.filter(b=>b.a===k).length} titles</small></h3><p class="about">${esc(a.about)}</p>${L.length?`<div class="row">${L.map(spine).join('')}</div>`:'<p class="empty">No titles match.</p>'}</div>`}).join('');
+ draw();
+}
+lib.addEventListener('click',ev=>{const s=ev.target.closest('.sp');if(s)pick(+s.dataset.id)});
+const card=document.getElementById('card'),cin=document.getElementById('cardIn');
+document.getElementById('x').addEventListener('click',()=>{sel=null;card.hidden=true;render()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!card.hidden){sel=null;card.hidden=true;render()}});
+function pick(id){sel=id;const b=B[id],a=A[b.a];
+ card.style.setProperty('--c',a.c);
+ const rows=[['Year',b.y+(b.p?' · posthumous':'')],b.by?['Author',b.by]:null,b.w?['With',b.w]:null,b.pub?['Publisher',b.pub]:null,b.k?['Form',KIND[b.k]]:null,b.n?['Note',b.n]:null].filter(Boolean);
+ cin.innerHTML=`<div class="who">${esc(b.by?a.n:a.n)}</div><h4>${esc(b.t)}</h4>${b.e!==b.t?`<p class="en">${esc(b.e)}</p>`:'<p class="en"></p>'}<dl>${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`;
+ card.hidden=false;render();
+ const el=lib.querySelector(`.sp[data-id="${id}"]`);if(el)el.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+}
+const svg=document.getElementById('svg'),fig=document.getElementById('fig');
+function draw(){
+ const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;
+ const narrow=W<640,x0=narrow?14:150,x1=W-16,top=narrow?40:34,lanes=ORDER.filter(k=>on.has(k)),lh=(H-top-40)/Math.max(lanes.length,1);
+ const Y0=1855,Y1=2030,X=y=>x0+(y-Y0)/(Y1-Y0)*(x1-x0);
+ let h='';
+ const step=narrow?50:25;
+ for(let y=1875;y<=2025;y+=step){const x=X(y);h+=`<line x1="${x}" y1="${top-8}" x2="${x}" y2="${H-34}" stroke="#2c2c32"/><text x="${x}" y="${H-14}" text-anchor="middle" fill="#a9a9b3" font-size="13">${y}</text>`}
+ const S=new Set(shown().map(b=>b.id));
+ lanes.forEach((k,i)=>{const a=A[k],cy=top+lh*i+lh/2+(narrow?6:0);
+  if(narrow)h+=`<text x="${x0}" y="${cy-21}" fill="#fff" font-size="13" font-weight="700">${esc(a.n)}${a.life?' · '+a.life.join('–'):''}</text>`;
+  else h+=`<text x="${x0-12}" y="${cy-2}" text-anchor="end" fill="#fff" font-size="14" font-weight="700">${esc(a.s)}</text>`+(a.life?`<text x="${x0-12}" y="${cy+15}" text-anchor="end" fill="#a9a9b3" font-size="13">${a.life.join('–')}</text>`:'');
+  if(a.life)h+=`<rect x="${X(a.life[0])}" y="${cy-5}" width="${X(a.life[1])-X(a.life[0])}" height="10" rx="5" fill="${a.c}" opacity=".35"/>`;
+  else h+=`<line x1="${X(1940)}" y1="${cy}" x2="${X(2003)}" y2="${cy}" stroke="${a.c}" stroke-width="2" stroke-dasharray="3 5" opacity=".6"/>`;
+  const same={};
+  B.filter(b=>b.a===k).forEach(b=>{const n=same[b.y]=(same[b.y]||0)+1;const d=narrow?7:11,off=[0,-d,d,-2*d,2*d][n-1]||0;const yy=cy+off;
+   const vis=S.has(b.id),r=sel===b.id?9:(narrow?5:6);
+   h+=`<circle data-id="${b.id}" cx="${X(b.y)}" cy="${yy}" r="${r}" fill="${b.p?'#121212':a.c}" stroke="${sel===b.id?'#ff5cc4':a.c}" stroke-width="${sel===b.id?3:2}" opacity="${vis?1:.18}" style="cursor:pointer"><title>${esc(b.t)} (${b.y})</title></circle>`});
+ });
+ if(sel!=null&&on.has(B[sel].a)){const b=B[sel],i=lanes.indexOf(b.a),cy=top+lh*i+lh/2,x=X(b.y),lab=`${b.e} · ${b.y}`,right=x<W*.6;
+  if(narrow)h+=`<text x="${W-14}" y="${cy+24}" text-anchor="end" fill="#fff" font-size="13" font-weight="700" style="paint-order:stroke;stroke:#121212;stroke-width:5px">${esc(lab.length>40?lab.slice(0,38)+'…':lab)}</text>`;else h+=`<text x="${right?x+14:x-14}" y="${cy-14}" text-anchor="${right?'start':'end'}" fill="#fff" font-size="14" font-weight="700" style="paint-order:stroke;stroke:#121212;stroke-width:5px">${esc(lab.length>48?lab.slice(0,46)+'…':lab)}</text>`}
+ svg.innerHTML=h;
+}
+svg.addEventListener('click',ev=>{const id=ev.target.getAttribute&&ev.target.getAttribute('data-id');if(id!=null)pick(+id)});
+const ro=new ResizeObserver(()=>draw());ro.observe(fig);
+render();
+}
+</script>
+</body>
+</html>
